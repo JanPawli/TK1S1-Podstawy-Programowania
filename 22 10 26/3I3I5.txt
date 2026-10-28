@@ -12,8 +12,6 @@ namespace _1
             //pojawia się w odpowiednim miejscu w słowie. I tak aż użytkownik odgadnie hasło.
             
             string haslo = "Haslo";
-       
-/*elo*/
 
 
             string hash = "";
