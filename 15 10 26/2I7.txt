@@ -1,0 +1,60 @@
+//JAN PAWLIK
+using System;
+
+namespace _1
+{
+    class Program
+    {
+        private static readonly object DataTime;
+
+        static void Main(string[] args)
+        {
+            // ZADANIE 2.7
+            int wybor;
+            double pole;
+            Console.WriteLine("Wybierz opcję z której chcesz policzyć wartość pola trapezu równoramiennego :");
+            Console.WriteLine("1 - policz wykorzystując wartości boków oraz wysokości,");
+            Console.WriteLine("2 - policz wykorzystując wartości kąta pomiędzy przekątnymi trapezu oraz długości przekątnej trapezu.");
+            wybor = Convert.ToInt32(Console.ReadLine());
+
+            switch (wybor)
+            {
+                case 1:
+                    // a, b i h
+                    double a, b, h;
+                    Console.WriteLine("Podaj bok a:");
+                    a = Convert.ToDouble(Console.ReadLine());
+
+                    Console.WriteLine("Podaj bok b:");
+                    b = Convert.ToDouble(Console.ReadLine());
+
+                    Console.WriteLine("Podaj wysokość h:");
+                    h = Convert.ToDouble(Console.ReadLine());
+
+                    pole = ((a + b) * h) / 2.0;
+                    Console.WriteLine("Pole trapezu równoramiennego wynosi : " + pole);
+                    break;
+
+                case 2:
+                    // g, kąt pomiędzy przekątnymi trapezu[cite: 1]
+                    double g, kat;
+                    Console.WriteLine("Podaj długość przekątnej trapezu : ");
+                    g = Convert.ToDouble(Console.ReadLine());
+
+                    Console.WriteLine("Podaj kąt pomiędzy przekątnymi trapezu (w stopniach) : ");
+                    kat = Convert.ToDouble(Console.ReadLine());
+
+                    // Przeliczenie stopni na radiany dla funkcji Math.Sin
+                    double katRadiany = kat * Math.PI / 180.0;
+
+                    pole = (g * g) / 2.0 * Math.Sin(katRadiany);
+                    Console.WriteLine("Pole trapezu równoramiennego wynosi : " + pole);
+                    break;
+
+                default:
+                    Console.WriteLine("Błąd przy wyborze !");
+                    break;
+            }
+        }
+    }
+}

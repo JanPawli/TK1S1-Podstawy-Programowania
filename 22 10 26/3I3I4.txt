@@ -1,0 +1,29 @@
+// JAN PAWLIK
+using System;
+namespace _1
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            //ZADANIE 3.3.4
+            //Napisz program, który wyświetli na ekranie „kwadrat” zbudowany ze znaku „*”. Liczbę wierszy/kolumn podaje użytkownik.Do napisania programu użyj dwóch zagnieżdżonych pętli for.
+
+            int wiersze, kolumny;
+
+            Console.WriteLine("Podaj ilość wierszy:");
+            wiersze = Convert.ToInt32(Console.ReadLine());
+            Console.WriteLine("Podaj ilość kolumn:");
+            kolumny = Convert.ToInt32(Console.ReadLine());
+
+            for(int i = 0; i < wiersze; i++)
+            {
+                for(int j = 0; j <kolumny; j++)
+                {
+                    Console.Write("*");
+                }
+                Console.Write("\n");
+            }
+        }
+    }
+}

@@ -1,0 +1,26 @@
+// JAN PAWLIK
+using System;
+namespace _1
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            //ZADANIE 3.3.2
+            //Napisz pogram, który pobiera tekst z klawiatury i wypisuje go od końca.
+
+            string tekst;
+            string odwrocony = "";
+
+            Console.WriteLine("Wpisz tekst który chcesz odwrócić: ");
+            tekst = Console.ReadLine();
+
+            Console.WriteLine("Odwrócony tekst: ");
+            for (int i = tekst.Length - 1; i >= 0; i--)
+            {
+                odwrocony = odwrocony + tekst[i];
+            }
+            Console.WriteLine(odwrocony);
+        }
+    }
+}

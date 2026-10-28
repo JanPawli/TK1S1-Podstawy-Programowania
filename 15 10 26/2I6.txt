@@ -1,0 +1,37 @@
+// JAN PAWLIK
+using System;
+namespace _1
+{
+    class Program
+    {
+        private static readonly object DataTime;
+
+        static void Main(string[] args)
+        {
+
+            //ZADANIE 2.6
+
+            int liczba;
+
+            Console.WriteLine("Podaj liczbę 1 lub 2:");
+            liczba = Convert.ToInt32(Console.ReadLine());
+
+            if (liczba != 1 && liczba != 2)
+            {
+                Console.WriteLine("Błąd! Podaj ponownie 1 lub 2:");
+                liczba = Convert.ToInt32(Console.ReadLine());
+            }
+
+            if (liczba == 1)
+            {
+                Console.WriteLine("Wybrałeś liczbę 1");
+            }
+
+            if (liczba == 2)
+            {
+                Console.WriteLine("Wybrałeś liczbę 2");
+            }
+
+        }
+    }
+}

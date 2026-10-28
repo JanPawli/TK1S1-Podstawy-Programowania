@@ -1,0 +1,30 @@
+//JAN PAWLIK
+using System;
+
+namespace _1
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+          
+            // ZADANIE 2.8
+            
+            double a, b, c, check;
+            Console.WriteLine("Podaj wartość a dla której chcesz sprawdzić trójkę pitagorejską : ");
+            a = Convert.ToDouble(Console.ReadLine());
+            Console.WriteLine("Podaj wartość b : ");
+            b = Convert.ToDouble(Console.ReadLine());
+            Console.WriteLine("Podaj wartość c : ");
+            c = Convert.ToDouble(Console.ReadLine());
+
+            check = (a * a) + (b * b);
+
+            if (check == c * c)
+                Console.WriteLine("Trójka liczb {0}, {1}, {2} jest trójką pitagorejską.", a, b, c);
+            else
+                Console.WriteLine("Trójka liczb {0}, {1}, {2} nie jest trójką pitagorejską.", a, b, c);
+            
+        }
+    }
+}
