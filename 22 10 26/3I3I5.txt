@@ -13,6 +13,8 @@ namespace _1
             
             string haslo = "Haslo";
        
+/*elo*/
+
 
             string hash = "";
             char szukana;
