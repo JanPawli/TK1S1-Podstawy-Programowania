@@ -6,20 +6,26 @@ namespace _1
     {
         static void Main(string[] args)
         {
-            //ZADANIE 4.4
-            /*Napisz program, który obliczy sumę wyrażenia: 1/1+1/2+1/3+...+1/n, gdzie n jest podane 
-            przez użytkownika.*/
+            //ZADANIE 4.7
+            /*Napisz program, który wyświetli litery alfabetu od a do z, następnie w odwrotnej kolejności tj. 
+            z do a, a na koniec wyświetli alfabet a do z zastępując co drugą literę alfabetu zerem „0”.*/
 
-            int n;
-            n = Convert.ToInt32(Console.ReadLine());    
-            double wynik = 0;
+            char litera;
 
-            for (int i = 1; i <= n; i++)
+            for (int i = 122; i >= 97; i--)
             {
-                wynik += 1.0 / i;
+                litera = (char)i;
+                Console.Write(litera + " ");
             }
-
-            Console.WriteLine("Suma wyrażenia: " + wynik);
+            Console.Write("\n");
+            for (int i = 97; i <= 122; i++)
+            {
+                litera = (char)i;
+                Console.Write(litera + " ");
+                Console.Write("0 ");
+                i++;
+            }
+            Console.Write("\n");
 
         }
     }

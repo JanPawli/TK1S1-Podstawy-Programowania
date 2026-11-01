@@ -1,0 +1,26 @@
+// JAN PAWLIK
+using System;
+namespace _1
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            //ZADANIE 4.5
+            /*Napisz program, który zapyta użytkownika o imię, a następnie wyświetli, ile ma liter, 
+            na jaką literę zaczyna się jego imię oraz na jaką literę się kończy.*/
+
+            string name;
+
+            Console.WriteLine("Podaj swoje imię: ");
+            name = Console.ReadLine();
+
+            Console.WriteLine("Twoje imię to: " + name);
+            Console.WriteLine("Twoje imię ma " + name.Length + " liter.");
+            Console.WriteLine("Twoje imię zaczyna się na literę: " + name[0]);
+            Console.WriteLine("Twoje imię kończy się na literę: " + name[name.Length - 1]);
+            
+
+        }
+    }
+}
