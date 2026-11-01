@@ -1,10 +1,10 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "C:\\Users\\johnny\\Desktop\\GitHub\\TK1S1-Podstawy-Programowania\\Program\\1\\",
+  "WorkspaceRootPath": "C:\\Users\\johnny\\OneDrive - Uniwersytet im. Adama Mickiewicza w Poznaniu\\Pulpit\\GitHub\\TK1S1-Podstawy-Programowania\\Program\\1\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{C00476BA-3F07-44F5-B7F5-7A07F895C0A8}|1.csproj|c:\\users\\johnny\\desktop\\github\\tk1s1-podstawy-programowania\\program\\1\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{C00476BA-3F07-44F5-B7F5-7A07F895C0A8}|1.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{A8775799-DD4D-7967-CCB1-BE3D698A7155}|1.csproj|c:\\users\\johnny\\onedrive - uniwersytet im. adama mickiewicza w poznaniu\\pulpit\\github\\tk1s1-podstawy-programowania\\program\\1\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A8775799-DD4D-7967-CCB1-BE3D698A7155}|1.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -20,18 +20,14 @@
               "$type": "Document",
               "DocumentIndex": 0,
               "Title": "Program.cs",
-              "DocumentMoniker": "C:\\Users\\johnny\\Desktop\\GitHub\\TK1S1-Podstawy-Programowania\\Program\\1\\Program.cs",
+              "DocumentMoniker": "C:\\Users\\johnny\\OneDrive - Uniwersytet im. Adama Mickiewicza w Poznaniu\\Pulpit\\GitHub\\TK1S1-Podstawy-Programowania\\Program\\1\\Program.cs",
               "RelativeDocumentMoniker": "Program.cs",
-              "ToolTip": "C:\\Users\\johnny\\Desktop\\GitHub\\TK1S1-Podstawy-Programowania\\Program\\1\\Program.cs",
+              "ToolTip": "C:\\Users\\johnny\\OneDrive - Uniwersytet im. Adama Mickiewicza w Poznaniu\\Pulpit\\GitHub\\TK1S1-Podstawy-Programowania\\Program\\1\\Program.cs",
               "RelativeToolTip": "Program.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAAIAAAAAAAAAAADgvxUAAAAyAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-10-28T23:14:33.84Z",
               "EditorCaption": ""
-            },
-            {
-              "$type": "Bookmark",
-              "Name": "ST:0:0:{cce594b6-0c39-4442-ba28-10c64ac7e89f}"
             }
           ]
         }

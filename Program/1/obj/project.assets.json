@@ -13,11 +13,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\johnny\\Desktop\\GitHub\\TK1S1-Podstawy-Programowania\\Program\\1\\1.csproj",
+      "projectUniqueName": "C:\\Users\\johnny\\OneDrive - Uniwersytet im. Adama Mickiewicza w Poznaniu\\Pulpit\\GitHub\\TK1S1-Podstawy-Programowania\\Program\\1\\1.csproj",
       "projectName": "1",
-      "projectPath": "C:\\Users\\johnny\\Desktop\\GitHub\\TK1S1-Podstawy-Programowania\\Program\\1\\1.csproj",
+      "projectPath": "C:\\Users\\johnny\\OneDrive - Uniwersytet im. Adama Mickiewicza w Poznaniu\\Pulpit\\GitHub\\TK1S1-Podstawy-Programowania\\Program\\1\\1.csproj",
       "packagesPath": "C:\\Users\\johnny\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\johnny\\Desktop\\GitHub\\TK1S1-Podstawy-Programowania\\Program\\1\\obj\\",
+      "outputPath": "C:\\Users\\johnny\\OneDrive - Uniwersytet im. Adama Mickiewicza w Poznaniu\\Pulpit\\GitHub\\TK1S1-Podstawy-Programowania\\Program\\1\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "C:\\Users\\johnny\\AppData\\Roaming\\NuGet\\NuGet.Config",
