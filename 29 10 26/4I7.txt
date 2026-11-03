@@ -27,6 +27,8 @@ namespace _1
             }
             Console.Write("\n");
 
+
+
         }
     }
 }
