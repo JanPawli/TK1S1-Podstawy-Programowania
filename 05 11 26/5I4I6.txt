@@ -1,0 +1,63 @@
+// JAN PAWLIK
+using System;
+using System.Linq;
+namespace _1
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            //ZADANIE 4.6
+            
+            string[] baza_slow = new string[20]
+            {
+                "Komputer", "Klawiatura", "Telefon", "Samolot", "Rower",
+                "Szkola", "Biblioteka", "Lodowka", "Okulary", "Gitara",
+                "Kalendarz", "Poduszka", "Latarka", "Ksiezyc", "Wulkan",
+                "Parasol", "Kanapka", "Zegar", "Zolw", "Tornado"
+            };
+
+            Random r = new Random();
+
+            int indeks_szukanej = r.Next(0, baza_slow.Length);
+            string haslo = baza_slow[indeks_szukanej];
+
+            char[] hash = new char[haslo.Length];
+
+            for (int i = 0; i < haslo.Length; i++)
+            {
+                hash[i] = '*';
+            }
+
+            while (true)
+            {
+                Console.WriteLine(hash);
+
+                Console.Write("Podaj literę: ");
+                char szukana_litera = Convert.ToChar(Console.ReadLine());
+
+                for (int i = 0; i < haslo.Length; i++)
+                {
+                    if (haslo[i] == szukana_litera)
+                    {
+                        hash[i] = szukana_litera;
+                    }
+                }
+
+                string aktualne_haslo = "";
+
+                for (int i = 0; i < hash.Length; i++)
+                {
+                    aktualne_haslo += hash[i];
+                }
+
+                if (aktualne_haslo == haslo)
+                {
+                    break;
+                }
+            }
+            Console.WriteLine()
+            Console.WriteLine("WYGRAŁEŚ! HASŁO TO: " + haslo);
+        }
+    }
+}

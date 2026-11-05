@@ -1,0 +1,65 @@
+// JAN PAWLIK
+using System;
+using System.Linq;
+namespace _1
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            //ZADANIE 4.9
+            /*
+            Poznań Główny - 05:43 
+            Kościan - 06:05 
+            Leszno - 06:22 
+            Rawicz - 06:39 
+            Żmigród - 06:49 
+            Oborniki Śląskie - 07:02 
+            Wrocław Mikołajów - 07:15 
+            Wrocław Główny - 07:21 
+            */
+
+            string[,] halny = new string[2, 8];
+            halny[0, 0] = "Poznań Główny";
+            halny[1, 0] = "05:43";
+            halny[0, 1] = "Kościan";
+            halny[1, 1] = "06:05";
+            halny[0, 2] = "Leszno";
+            halny[1, 2] = "06:22";
+            halny[0, 3] = "Rawicz";
+            halny[1, 3] = "06:39";
+            halny[0, 4] = "Żmigród";
+            halny[1, 4] = "06:49";
+            halny[0, 5] = "Oborniki Śląskie";
+            halny[1, 5] = "07:02";
+            halny[0, 6] = "Wrocław Mikołajów";
+            halny[1, 6] = "07:15";
+            halny[0, 7] = "Wrocław Główny";
+            halny[1, 7] = "07:21";
+
+
+            Console.WriteLine("ROZKŁAD JAZDY POCIĄGU IC 73150 HALNY (Poznań Gł -> Wrocław Gł)");
+            Console.WriteLine();
+            for(int j = 0; j < 8; j++)
+            {
+                for(int i = 0; i < 2; i++)
+                {
+                    if (i == 1)
+                    {
+                        Console.Write(" - " + halny[i, j] + "* ");
+                    }
+                    else
+                    {
+                        Console.Write(halny[i, j]);
+                    }
+
+                }
+                Console.WriteLine();
+            }
+            Console.WriteLine();
+            Console.WriteLine();
+            Console.WriteLine();
+            Console.WriteLine("* - godziny na pewno ulegną zmianie (opóźnienie)");
+        }
+    }
+}

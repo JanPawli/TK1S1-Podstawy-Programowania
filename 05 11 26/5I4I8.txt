@@ -1,0 +1,33 @@
+// JAN PAWLIK
+using System;
+using System.Linq;
+namespace _1
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            //ZADANIE 4.8
+            int[] tablica = new int[20];
+
+            Random r = new Random();
+            for (int i = 0; i < tablica.Length; i++)
+            {
+                tablica[i] = r.Next(0, 100);
+            }
+            Console.WriteLine("Wylosowane liczby to : ");
+            foreach (int liczba in tablica)
+            {
+                Console.Write(liczba + " ");
+            }
+            Console.WriteLine();
+            Console.WriteLine();
+            Console.WriteLine();
+            Console.WriteLine("Wylosowane liczby, ale w kolejności odwróconej to : ");
+            for (int i = tablica.Length - 1; i >= 0; i--)
+            {
+                Console.Write(tablica[i] + " ");
+            }
+        }
+    }
+}
