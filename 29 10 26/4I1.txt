@@ -1,0 +1,48 @@
+// JAN PAWLIK
+using System;
+namespace _1
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            //ZADANIE 4.1
+            int a, b;
+
+            do
+            {
+                Console.WriteLine("Pierwsza liczba dodatnia oraz całkowita:");
+                a = Convert.ToInt32(Console.ReadLine());
+
+                if (a <= 0)
+                {
+                    Console.WriteLine("BŁĄD: Wymagana jest liczba dodatnia.");
+                }
+            } while (a <= 0);
+
+            do
+            {
+                Console.WriteLine("Druga liczba dodatnia oraz całkowita:");
+                b = Convert.ToInt32(Console.ReadLine());
+
+                if (b <= 0)
+                {
+                    Console.WriteLine("BŁĄD: Wymagana jest liczba dodatnia.");
+                }
+            } while (b <= 0);
+
+            if (b > a)
+            {
+                Console.WriteLine("Druga liczba [" + b + "] jest większa od pierwszej [" + a + "].");
+            }
+            else if (b < a)
+            {
+                Console.WriteLine("Druga liczba [" + b + "] jest mniejsza od pierwszej [" + a + "].");
+            }
+            else
+            {
+                Console.WriteLine("Druga liczba [" + b + "] jest równa pierwszej [" + a + "].");
+            }
+        }
+    }
+}

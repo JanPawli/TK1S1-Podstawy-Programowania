@@ -1,0 +1,38 @@
+// JAN PAWLIK
+using System;
+namespace _1
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            //ZADANIE 4.2
+            /*Napisz program, który pobierze od użytkownika 3 liczby.Program ma wyświetlić wartość
+            największej z nich.*/
+            
+            double a, b, c, max;
+
+            Console.WriteLine("Podaj pierwszą liczbę:");
+            a = Convert.ToDouble(Console.ReadLine());
+            Console.WriteLine("Podaj drugą liczbę:");
+            b = Convert.ToDouble(Console.ReadLine());
+            Console.WriteLine("Podaj trzecią liczbę:");
+            c = Convert.ToDouble(Console.ReadLine());
+
+            if (a > b && a > c)
+            {
+                max = a;
+            }
+            else if (b > a && b > c)
+            {
+                max = b;
+            }
+            else
+            {
+                max = c;
+            }
+
+            Console.WriteLine("Największa liczba to: " + max);
+        }
+    }
+}
