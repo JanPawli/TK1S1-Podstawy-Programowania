@@ -1,0 +1,76 @@
+// JAN PAWLIK
+using System;
+
+namespace _1
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            //ZADANIE 5.5
+            /*  Napisz program, który wylosuje 50 liczb parzystych z przedziału [20,100]
+                a) wyświetli wszystkie wylosowane elementy tablicy
+                b) do największej liczby podzielnej przez 4 doda największą liczbę niepodzielną przez 4
+                c) zliczy liczby podzielne przez 3 i większe od 50.
+            */
+
+            Random r = new Random();
+            int[] tab = new int[50];
+            int index = 0;
+
+            while (index < 50)
+            {
+                int wylosowana = r.Next(20, 101);
+                if (wylosowana % 2 == 0)
+                {
+                    tab[index] = wylosowana;
+                    index++;
+                }
+            }
+
+            // a) wyświetli wszystkie wylosowane elementy tablicy
+            Console.WriteLine("Wylosowane 50 liczb parzystych:");
+            foreach (int x in tab)
+            {
+                Console.Write(x + " ");
+            }
+            Console.WriteLine();
+
+            // b) do największej liczby podzielnej przez 4 doda największą liczbę niepodzielną przez 4
+            int maxPodzielnaPrzez4 = -1;
+            int maxNiepodzielnaPrzez4 = -1;
+
+            foreach (int x in tab)
+            {
+                if (x % 4 == 0)
+                {
+                    if (x > maxPodzielnaPrzez4) maxPodzielnaPrzez4 = x;
+                }
+                else
+                {
+                    if (x > maxNiepodzielnaPrzez4) maxNiepodzielnaPrzez4 = x;
+                }
+            }
+
+            Console.WriteLine("Największa podzielna przez 4: " + maxPodzielnaPrzez4);
+            Console.WriteLine("Największa niepodzielna przez 4: " + maxNiepodzielnaPrzez4);
+
+            if (maxPodzielnaPrzez4 != -1 && maxNiepodzielnaPrzez4 != -1)
+            {
+                int suma = maxPodzielnaPrzez4 + maxNiepodzielnaPrzez4;
+                Console.WriteLine("Suma: " + suma);
+            }
+
+            // zliczy liczby podzielne przez 3 i większe od 50.
+            int licznik = 0;
+            foreach (int x in tab)
+            {
+                if (x % 3 == 0 && x > 50)
+                {
+                    licznik++;
+                }
+            }
+            Console.WriteLine("Liczba elementów podzielnych przez 3 i większych od 50: " + licznik);
+        }
+    }
+}

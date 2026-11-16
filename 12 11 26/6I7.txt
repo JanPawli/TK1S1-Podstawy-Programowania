@@ -1,0 +1,64 @@
+// JAN PAWLIK
+using System;
+
+namespace _1
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            //ZADANIE 5.7
+            /*  Dane są dwie tablice liczb rzeczywistych tabA[0..10] i tabB[0..10]. Zamień elementy tablicy tabA
+                z elementami tabB.
+            */
+
+            Random r = new Random();
+            double[] tabA = new double[11];
+            double[] tabB = new double[11];
+
+            for (int i = 0; i < 11; i++)
+            {
+                tabA[i] = r.NextDouble() * 100;
+                tabB[i] = r.NextDouble() * 100;
+            }
+
+            Console.WriteLine("Przed zamianą:");
+            Console.WriteLine("tabA:");
+            foreach (double x in tabA)
+            {
+                Console.Write($"{x:f2} ");
+            }
+            Console.WriteLine();
+
+            Console.WriteLine("tabB:");
+            foreach (double x in tabB)
+            {
+                Console.Write($"{x:f2} ");
+            }
+            Console.WriteLine();
+
+            
+            for (int i = 0; i < 11; i++)
+            {
+                double temp = tabA[i];
+                tabA[i] = tabB[i];
+                tabB[i] = temp;
+            }
+
+            Console.WriteLine("\nPo zamianie:");
+            Console.WriteLine("tabA:");
+            foreach (double x in tabA)
+            {
+                Console.Write($"{x:f2} ");
+            }
+            Console.WriteLine();
+
+            Console.WriteLine("tabB:");
+            foreach (double x in tabB)
+            {
+                Console.Write($"{x:f2} ");
+            }
+            Console.WriteLine();
+        }
+    }
+}

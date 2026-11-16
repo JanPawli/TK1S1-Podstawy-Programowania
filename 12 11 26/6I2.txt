@@ -1,0 +1,48 @@
+// JAN PAWLIK
+using System;
+
+namespace _1
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            //ZADANIE 5.2
+            /*Napisz program, który wypełni tablicę dwuwymiarową losowymi liczbami (10,100), a następnie wyświetli jej elementy oraz sumę elementów poszczególnych kolumn.*/
+
+            Random r = new Random();
+            int wiersze = 5;
+            int kolumny = 5;
+            int[,] tab = new int[wiersze, kolumny];
+
+            for (int i = 0; i < wiersze; i++)
+            {
+                for (int j = 0; j < kolumny; j++)
+                {
+                    tab[i, j] = r.Next(10, 101);
+                }
+            }
+
+            Console.WriteLine("Elementy tablicy dwuwymiarowej:");
+            for (int i = 0; i < wiersze; i++)
+            {
+                for (int j = 0; j < kolumny; j++)
+                {
+                    Console.Write($"{tab[i, j],4} ");
+                }
+                Console.WriteLine();
+            }
+
+            Console.WriteLine("\nSuma elementów poszczególnych kolumn:");
+            for (int j = 0; j < kolumny; j++)
+            {
+                int sumaKolumny = 0;
+                for (int i = 0; i < wiersze; i++)
+                {
+                    sumaKolumny += tab[i, j];
+                }
+                Console.WriteLine($"Kolumna {j}: {sumaKolumny}");
+            }
+        }
+    }
+}
