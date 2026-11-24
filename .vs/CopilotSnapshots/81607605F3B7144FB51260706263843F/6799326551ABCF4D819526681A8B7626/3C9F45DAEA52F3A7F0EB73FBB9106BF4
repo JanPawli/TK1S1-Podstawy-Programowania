@@ -1,0 +1,146 @@
+﻿// JAN PAWLIK
+using System;
+
+namespace _1
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            /* Zadanie 7_6 - dodatkowe (treść zadania)
+                Napisz program zawierający dwuwymiarową tablicę o wymiarach 10x10 wypełnioną liczbami losowymi z zakresu od 1 do 200 (każdy wiersz tablicy to osobne losowanie). 
+                Program powinien wyświetlić zawartość całej tablicy a następnie znaleźć liczby występujące w tablicy tylko jeden raz. Dla każdej liczby należy wypisać to ile razy 
+                wystąpi oraz indeks miejsca w którym występuje w tablicy Następnie program ma znaleźć wiersz o największej i najmniejszej liczbie elementów oraz wskazać wiersz którego 
+                średnia jest najbliższa średniej całej tablicy,
+            */
+            //ZADANIE 6
+            Random rand = new Random();
+            int[,] tab = new int[10, 10];
+
+            for (int i = 0; i < tab.GetLength(0); i++)
+            {
+                for (int j = 0; j < tab.GetLength(1); j++)
+                {
+                    tab[i, j] = rand.Next(1, 201);
+                }
+            }
+
+            for (int i = 0; i < tab.GetLength(0); i++)
+            {
+                for (int j = 0; j < tab.GetLength(1); j++)
+                {
+                    Console.Write(tab[i, j] + "\t");
+                }
+                Console.WriteLine();
+            }
+
+            Console.WriteLine("-----------------------------------------");
+            int min = tab[0, 0];
+            foreach (int i in tab)
+            {
+                if (i < min)
+                {
+                    min = i;
+                }
+            }
+            Console.WriteLine("Najmniejsza liczba w tablicy: " + min);
+
+            Console.WriteLine("-----------------------------------------");
+            int max = tab[0, 0];
+            foreach (int i in tab)
+            {
+                if (i > max)
+                {
+                    max = i;
+                }
+            }
+            Console.WriteLine("Największa liczba w tablicy: " + max);
+
+            int[] wystapienia = new int[201];
+            int[,] pierwszyIndeks = new int[201, 2];
+            int sumaTablicy = 0;
+
+            for (int i = 0; i < tab.GetLength(0); i++)
+            {
+                for (int j = 0; j < tab.GetLength(1); j++)
+                {
+                    int liczba = tab[i, j];
+                    wystapienia[liczba]++;
+                    sumaTablicy += liczba;
+
+                    if (wystapienia[liczba] == 1)
+                    {
+                        pierwszyIndeks[liczba, 0] = i;
+                        pierwszyIndeks[liczba, 1] = j;
+                    }
+                }
+            }
+
+            Console.WriteLine("Liczby występujące tylko jeden raz:");
+            for (int liczba = 1; liczba < wystapienia.Length; liczba++)
+            {
+                if (wystapienia[liczba] == 1)
+                {
+                    Console.WriteLine($"Liczba {liczba}: wystąpienia = 1, indeks = " +
+                        $"[{pierwszyIndeks[liczba, 0]}, {pierwszyIndeks[liczba, 1]}]");
+                }
+            }
+
+            double sredniaTablicy = (double)sumaTablicy / (tab.GetLength(0) * tab.GetLength(1));
+            int najmniejRoznych = int.MaxValue;
+            int najwiecejRoznych = int.MinValue;
+            int wierszZNajmniejszaLiczbaRoznych = 0;
+            int wierszZNajwiekszaLiczbaRoznych = 0;
+            double najmniejszaRoznica = double.MaxValue;
+            int wierszZNajblizszaSrednia = 0;
+
+            for (int i = 0; i < tab.GetLength(0); i++)
+            {
+                bool[] znalezione = new bool[201];
+                int liczbaRoznych = 0;
+                int sumaWiersza = 0;
+
+                for (int j = 0; j < tab.GetLength(1); j++)
+                {
+                    int liczba = tab[i, j];
+                    sumaWiersza += liczba;
+
+                    if (!znalezione[liczba])
+                    {
+                        znalezione[liczba] = true;
+                        liczbaRoznych++;
+                    }
+                }
+
+                if (liczbaRoznych < najmniejRoznych)
+                {
+                    najmniejRoznych = liczbaRoznych;
+                    wierszZNajmniejszaLiczbaRoznych = i;
+                }
+
+                if (liczbaRoznych > najwiecejRoznych)
+                {
+                    najwiecejRoznych = liczbaRoznych;
+                    wierszZNajwiekszaLiczbaRoznych = i;
+                }
+
+                double sredniaWiersza = (double)sumaWiersza / tab.GetLength(1);
+                double roznica = Math.Abs(sredniaWiersza - sredniaTablicy);
+
+                if (roznica < najmniejszaRoznica)
+                {
+                    najmniejszaRoznica = roznica;
+                    wierszZNajblizszaSrednia = i;
+                }
+            }
+
+            Console.WriteLine($"Wiersz z najmniejszą liczbą różnych elementów: {wierszZNajmniejszaLiczbaRoznych} " +
+                $"({najmniejRoznych})");
+            Console.WriteLine($"Wiersz z największą liczbą różnych elementów: {wierszZNajwiekszaLiczbaRoznych} " +
+                $"({najwiecejRoznych})");
+            Console.WriteLine($"Średnia całej tablicy: {sredniaTablicy:F2}");
+            Console.WriteLine($"Wiersz ze średnią najbliższą średniej całej tablicy: {wierszZNajblizszaSrednia}");
+
+        }
+    }
+}

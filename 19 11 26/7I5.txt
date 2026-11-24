@@ -1,0 +1,68 @@
+// JAN PAWLIK
+using System;
+
+namespace _1
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            /*ZADANIA - TABLICE
+                1.Napisz program, który utworzy z liczb losowo wybranych(całkowitych) z przedziału zadanego przez
+                użytkownika 7 - elementową tablicę i wypisze na ekranie jej elementy.Następnie program ma określić
+                element najmniejszy tablicy oraz miejsce, na którym ten element się znajduje oraz wypisać je na
+                ekranie.
+                2.Napisz program, który wczytuje tablicę 6 liczb całkowitych i wypisuje jej elementy na ekranie. 
+                Następnie program oblicza iloczyn tych elementów tablicy, które są podzielne przez 5 i są dodatnie
+                oraz wypisuje ten iloczyn na ekranie.Elementy tablicy są losowane z przedziału podanego przez
+                użytkownika.
+                3.Napisz program, który wczytuje tablicę 9 liczb całkowitych i wypisuje jej elementy na ekranie. 
+                Następnie program oblicza sumę kwadratów tych elementów tablicy, które przy dzieleniu przez 4
+                dają resztę 2 lub są ujemne oraz wypisuje tę sumę na ekranie.Elementy tablicy są losowane z
+                przedziału podanego przez użytkownika.
+                4.Napisz program, który dla zadeklarowanej 8 - elementowej tablicy liczb całkowitych obliczy średnią
+                arytmetyczną jej dodatnich elementów.Elementy tablicy podaje użytkownik.
+                5.Napisz program, który utworzy z liczb losowo wybranych(całkowitych) z przedziału zadanego przez
+                użytkownika 10 - elementową tablicę liczb całkowitych a następnie wypisze sumę liczb parzystych
+                oraz liczb nieparzystych z tej tablicy.
+            */
+            //ZADANIE 5
+            int[] tablica = new int[10];
+            int sumaParzystych = 0;
+            int sumaNieparzystych = 0;
+            Random random = new Random();
+
+            int a, b;
+            Console.WriteLine("Podaj poczatek przedziału losowania: ");
+            a = Convert.ToInt32(Console.ReadLine());
+            Console.WriteLine("Podaj koniec przedziału losowania: ");
+            b = Convert.ToInt32(Console.ReadLine());
+            
+            for (int i = 0; i < tablica.Length; i++)
+            {
+                tablica[i] = random.Next(a, b + 1);
+            }
+
+            foreach (int element in tablica)
+            {
+                Console.Write(element + " ");
+            }
+            Console.WriteLine();
+
+            foreach (int element in tablica)
+            {
+                if (element % 2 == 0)
+                {
+                    sumaParzystych += element;
+                }
+                else
+                {
+                    sumaNieparzystych += element;
+                }
+            }
+
+            Console.WriteLine("Suma liczb parzystych: " + sumaParzystych);
+            Console.WriteLine("Suma liczb nieparzystych: " + sumaNieparzystych);
+        }
+    }
+}

@@ -7,93 +7,145 @@ namespace _1
     {
         static void Main(string[] args)
         {
-            //ZADANIE 5.1
-            /*  Napisz program, który wypełni tablicę 10 wylosowanymi liczbami [1,37]:
-                    1) wyświetli wszystkie wylosowane elementy tablicy
-                    2) poprosi użytkownika o zaakceptowanie wylosowanych wartości, a w przypadku odmowy''powtórzy losowanie
-                    3) wyświetli elementy tablicy w odwrotnej kolejności do wylosowanej
-                    4) wyświetli elementy tablicy posortowane od najmniejszej do największej
-                    5) wyświetli sumę elementów tablicy
-                    6) wyświetli najmniejszą wylosowaną wartość – el.tablicy
-                    7) wyświetli największą wylosowaną wartość – el.tablicy
-                    8) wyświetli tylko parzyste elementy tablicy
+            /* Zadanie 7_6 - dodatkowe (treść zadania)
+                Napisz program zawierający dwuwymiarową tablicę o wymiarach 10x10 wypełnioną liczbami losowymi z zakresu od 1 do 200 (każdy wiersz tablicy to osobne losowanie). 
+                Program powinien wyświetlić zawartość całej tablicy a następnie znaleźć liczby występujące w tablicy tylko jeden raz. Dla każdej liczby należy wypisać to ile razy 
+                wystąpi oraz indeks miejsca w którym występuje w tablicy Następnie program ma znaleźć wiersz o największej i najmniejszej liczbie elementów oraz wskazać wiersz którego 
+                średnia jest najbliższa średniej całej tablicy,
             */
+            //ZADANIE 6
+            Random rand = new Random();
+            int[,] tab = new int[10, 10];
 
-            Random r = new Random();
-            int[] tab = new int[10];
-            char akceptacja;
-
-            do
+            for (int i = 0; i < 10; i++)
             {
-                for (int i = 0; i < tab.Length; i++)
+                for (int j = 0; j < 10; j++)
                 {
-                    tab[i] = r.Next(1, 38);
+                    tab[i, j] = rand.Next(1, 201);
                 }
+            }
 
-                Console.WriteLine("1) Wylosowane elementy tablicy:");
-                foreach (int x in tab)
+            for (int i = 0; i < 10; i++)
+            {
+                for (int j = 0; j < 10; j++)
                 {
-                    Console.Write(x + " ");
+                    Console.Write(tab[i, j] + "\t");
                 }
                 Console.WriteLine();
-
-                Console.WriteLine("2) Czy akceptujesz wylosowane wartości? (t/n):");
-                akceptacja = Console.ReadKey().KeyChar;
-                Console.WriteLine();
-            } while (akceptacja != 't' && akceptacja != 'T');
-
-            // 3) wyświetli elementy tablicy w odwrotnej kolejności do wylosowanej
-            Console.WriteLine("\n3) Elementy w odwrotnej kolejności:");
-            for (int i = tab.Length - 1; i >= 0; i--)
-            {
-                Console.Write(tab[i] + " ");
             }
-            Console.WriteLine();
 
-            // 4) wyświetli elementy tablicy posortowane od najmniejszej do największej
-            int[] tabKopia = (int[])tab.Clone();
-            Array.Sort(tabKopia);
-            Console.WriteLine("4) Elementy posortowane rosnąco:");
-            foreach (int x in tabKopia)
+            Console.WriteLine("-------------------------------------------------------------");
+            int min = tab[0, 0];
+            foreach (int i in tab)
             {
-                Console.Write(x + " ");
+                if (i < min)
+                {
+                    min = i;
+                }
             }
-            Console.WriteLine();
+            Console.WriteLine("Najmniejsza liczba w tablicy: " + min);
 
-            // 5) wyświetli sumę elementów tablicy
+            Console.WriteLine("-------------------------------------------------------------");
+            int max = tab[0, 0];
+            foreach (int i in tab)
+            {
+                if (i > max)
+                {
+                    max = i;
+                }
+            }
+            Console.WriteLine("Największa liczba w tablicy: " + max);
+
+            Console.WriteLine("-------------------------------------------------------------");
+            int[] ile = new int[201];
+            int[,] indeks = new int[201, 2];
             int suma = 0;
-            foreach (int x in tab)
-            {
-                suma += x;
-            }
-            Console.WriteLine("5) Suma elementów: " + suma);
 
-            // 6) wyświetli najmniejszą wylosowaną wartość
-            int min = tab[0];
-            foreach (int x in tab)
+            for (int i = 0; i < 10; i++)
             {
-                if (x < min) min = x;
-            }
-            Console.WriteLine("6) Najmniejsza wartość: " + min);
-
-            // 7) wyświetli największą wylosowaną wartość
-            int max = tab[0];
-            foreach (int x in tab)
-            {
-                if (x > max) max = x;
-            }
-            Console.WriteLine("7) Największa wartość: " + max);
-
-            // 8) wyświetli tylko parzyste elementy tablicy
-            Console.WriteLine("Parzyste elementy tablicy:");
-            foreach (int x in tab)
-            {
-                if (x % 2 == 0)
+                for (int j = 0; j < 10; j++)
                 {
-                    Console.Write(x + " ");
+                    int liczba = tab[i, j];
+                    ile[liczba]++;
+                    suma += liczba;
+
+                    if (ile[liczba] == 1)
+                    {
+                        indeks[liczba, 0] = i;
+                        indeks[liczba, 1] = j;
+                    }
                 }
             }
-            Console.WriteLine();
+
+            
+            Console.WriteLine("Liczby występujące tylko jeden raz:");
+            for (int liczba = 1; liczba < 201; liczba++)
+            {
+                if (ile[liczba] == 1)
+                {
+                    Console.WriteLine($"Liczba {liczba}: wystąpienia = 1, indeks = " +
+                        $"[{indeks[liczba, 0]}, {indeks[liczba, 1]}]");
+                }
+            }
+
+            Console.WriteLine("-------------------------------------------------------------");
+            double srednia = (double)suma / (10 * 10);
+            int minRozne = int.MaxValue;
+            int maxRozne = int.MinValue;
+            int wierszMin = 0;
+            int wierszMax = 0;
+            double minRoznica = double.MaxValue;
+            int wierszSrednia = 0;
+
+            for (int i = 0; i < 10; i++)
+            {
+                bool[] jest = new bool[201];
+                int rozne = 0;
+                int sumaW = 0;
+
+                for (int j = 0; j < 10; j++)
+                {
+                    int liczba = tab[i, j];
+                    sumaW += liczba;
+
+                    if (!jest[liczba])
+                    {
+                        jest[liczba] = true;
+                        rozne++;
+                    }
+                }
+
+                if (rozne < minRozne)
+                {
+                    minRozne = rozne;
+                    wierszMin = i;
+                }
+
+                if (rozne > maxRozne)
+                {
+                    maxRozne = rozne;
+                    wierszMax = i;
+                }
+
+                double srW = (double)sumaW / 10;
+                double roznica = Math.Abs(srW - srednia);
+
+                if (roznica < minRoznica)
+                {
+                    minRoznica = roznica;
+                    wierszSrednia = i;
+                }
+            }
+            
+            Console.WriteLine($"Wiersz z najmniejszą liczbą różnych elementów: {wierszMin} " + $"({minRozne})");
+            Console.WriteLine("-------------------------------------------------------------");
+            Console.WriteLine($"Wiersz z największą liczbą różnych elementów: {wierszMax} " + $"({maxRozne})");
+            Console.WriteLine("-------------------------------------------------------------");
+            Console.WriteLine($"Średnia całej tablicy: {srednia:F2}");
+            Console.WriteLine("-------------------------------------------------------------");
+            Console.WriteLine($"Wiersz ze średnią najbliższą średniej całej tablicy: {wierszSrednia}");
+            Console.WriteLine("-------------------------------------------------------------");
+
         }
     }
 }
