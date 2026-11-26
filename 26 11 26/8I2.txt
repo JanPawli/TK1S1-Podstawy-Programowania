@@ -1,0 +1,129 @@
+using System;
+using System.Linq;
+ 
+namespace _1
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            // WYBÓR LICZB
+            int[] tablica_uzytkownika = new int[6];
+            for (int i = 0; i < 6; i++)
+            {
+                Console.WriteLine("Podaj " + (i + 1) + ". liczbę:");
+                tablica_uzytkownika[i] = Convert.ToInt32(Console.ReadLine());
+                while (tablica_uzytkownika[i] < 1 || tablica_uzytkownika[i] > 49)
+                {
+                    Console.WriteLine("Akceptowane są tylko liczby z przedziału od 1 do 49:");
+                    tablica_uzytkownika[i] = Convert.ToInt32(Console.ReadLine());
+                }
+            }
+ 
+            int n = tablica_uzytkownika.Length;
+            for (int i = 0; i < n - 1; i++)
+            {
+                for (int j = 0; j < n - 1 - i; j++)
+                {
+                    if (tablica_uzytkownika[j] > tablica_uzytkownika[j + 1])
+                    {
+                        int temp = tablica_uzytkownika[j];
+                        tablica_uzytkownika[j] = tablica_uzytkownika[j + 1];
+                        tablica_uzytkownika[j + 1] = temp;
+                    }
+                }
+            }
+ 
+            Console.WriteLine("-------------------------------------------------------");
+            Console.WriteLine("Liczby podane przez użytkownika: ");
+            foreach (int liczba in tablica_uzytkownika)
+            {
+                Console.WriteLine(liczba); 
+            }
+ 
+            // LOSOWANIE
+            int[] tablica_wylosowane = new int[6];
+            Random r = new Random();
+            for (int i = 0; i < 6; i++)
+            {
+                int wylosowana;
+                do
+                {
+                    wylosowana = r.Next(1, 50);
+                }
+                while (tablica_wylosowane.Contains(wylosowana));
+ 
+                tablica_wylosowane[i] = wylosowana;
+            }
+ 
+            int z = tablica_wylosowane.Length;
+            for (int i = 0; i < z - 1; i++) 
+            {
+                for (int j = 0; j < z - 1 - i; j++)
+                {
+                    if (tablica_wylosowane[j] > tablica_wylosowane[j + 1])
+                    {
+                        int temp = tablica_wylosowane[j];
+                        tablica_wylosowane[j] = tablica_wylosowane[j + 1];
+                        tablica_wylosowane[j + 1] = temp;
+                    }
+                }
+            }
+ 
+            Console.WriteLine("-------------------------------------------------------");
+            Console.WriteLine("Wylosowane liczby:");
+            foreach (int liczba in tablica_wylosowane)
+            {
+                Console.WriteLine(liczba);
+            }
+            Console.WriteLine("-------------------------------------------------------");
+            int trafione = 0;
+            foreach (int liczba in tablica_uzytkownika)
+            {
+                if (tablica_wylosowane.Contains(liczba))
+                {
+                    trafione++;
+                }
+            }
+ 
+            if (trafione > 0 && trafione < 6) 
+            {
+                Console.WriteLine("Brawo! Trafiłeś " + trafione + " liczb, oto one :");
+                foreach (int liczba in tablica_uzytkownika)
+                {
+                    if (tablica_wylosowane.Contains(liczba))
+                    {
+                        Console.Write(liczba + " ");
+                    }
+                }
+                Console.WriteLine();
+                Console.WriteLine("Nie trafionych było " + (6 - trafione) + " liczb, oto one :");
+                foreach (int liczba in tablica_uzytkownika)
+                {
+                    if (!tablica_wylosowane.Contains(liczba))
+                    {
+                        Console.Write(liczba + " ");
+                    }
+                }
+                Console.WriteLine();
+            }
+            else if(trafione == 0)
+            {
+                Console.WriteLine("Niestety nic nie trafiłeś, spróbuj ponownie !");
+                Console.WriteLine("Liczby które podałeś błędnie :");
+                foreach (int liczba in tablica_uzytkownika)
+                {
+                    if (!tablica_wylosowane.Contains(liczba))
+                    {
+                        Console.Write(liczba + " ");
+                    }
+                }
+                Console.WriteLine();
+            }
+            else if (trafione == 6)
+            {
+                Console.WriteLine("BRAWO! WYGRAŁEŚ DODAJĘ +20pkt NA TWOJE KONTO");
+            }
+        }
+    }
+}
