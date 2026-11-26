@@ -7,144 +7,95 @@ namespace _1
     {
         static void Main(string[] args)
         {
-            /* Zadanie 7_6 - dodatkowe (treść zadania)
-                Napisz program zawierający dwuwymiarową tablicę o wymiarach 10x10 wypełnioną liczbami losowymi z zakresu od 1 do 200 (każdy wiersz tablicy to osobne losowanie). 
-                Program powinien wyświetlić zawartość całej tablicy a następnie znaleźć liczby występujące w tablicy tylko jeden raz. Dla każdej liczby należy wypisać to ile razy 
-                wystąpi oraz indeks miejsca w którym występuje w tablicy Następnie program ma znaleźć wiersz o największej i najmniejszej liczbie elementów oraz wskazać wiersz którego 
-                średnia jest najbliższa średniej całej tablicy,
+            // ZADANIE 8.1
+            /*Napisz program, który poprosi użytkownika o wprowadzenie numeru pesel, a następnie sprawdzi jego 
+            poprawność, wyświetli informację czy należy on do kobiety czy mężczyzny, wyświetli datę urodzenia, 
+            policzy i wyświetli wiek oraz informację, ile dni zostało do jego najbliższych urodzin.
             */
-            //ZADANIE 6
-            Random rand = new Random();
-            int[,] tab = new int[10, 10];
 
+            string pesel;
+            Console.WriteLine("Podaj numer PESEL: ");
+            pesel = Console.ReadLine();
+
+            if (string.IsNullOrWhiteSpace(pesel) || pesel.Length != 11)
+            {
+                Console.WriteLine("Niepoprawny numer PESEL. Powinien mieć dokładnie 11 znaków.");
+                return;
+            }
+
+            for (int i = 0; i < 11; i++)
+            {
+                if (!char.IsDigit(pesel[i]))
+                {
+                    Console.WriteLine("Niepoprawny numer PESEL. Powinien składać się wyłącznie z cyfr.");
+                    return;
+                }
+            }
+
+            int[] wagi = { 1, 3, 7, 9, 1, 3, 7, 9, 1, 3 };
+            int sumaKontrolna = 0;
             for (int i = 0; i < 10; i++)
             {
-                for (int j = 0; j < 10; j++)
-                {
-                    tab[i, j] = rand.Next(1, 201);
-                }
+                int cyfra = pesel[i] - '0';
+                sumaKontrolna += cyfra * wagi[i];
             }
 
-            for (int i = 0; i < 10; i++)
+            int ostatniaCyfra = pesel[10] - '0';
+            int cyfraKontrolna = (10 - (sumaKontrolna % 10)) % 10;
+
+            if (cyfraKontrolna != ostatniaCyfra)
             {
-                for (int j = 0; j < 10; j++)
-                {
-                    Console.Write(tab[i, j] + "\t");
-                }
-                Console.WriteLine();
+                Console.WriteLine("Niepoprawny numer PESEL. Nieprawidłowa cyfra kontrolna.");
+                return;
             }
+            Console.WriteLine("Poprawny numer PESEL.");
+            Console.WriteLine("\n\nIDENTYFIKACJA PODANEGO PESELU [" + pesel + "]-----------------------");
 
-            Console.WriteLine("-------------------------------------------------------------");
-            int min = tab[0, 0];
-            foreach (int i in tab)
+            //Płeć
+            if (pesel[9] % 2 == 0)
             {
-                if (i < min)
-                {
-                    min = i;
-                }
+                Console.WriteLine("Płeć: Kobieta");
             }
-            Console.WriteLine("Najmniejsza liczba w tablicy: " + min);
-
-            Console.WriteLine("-------------------------------------------------------------");
-            int max = tab[0, 0];
-            foreach (int i in tab)
+            else
             {
-                if (i > max)
-                {
-                    max = i;
-                }
+                Console.WriteLine("Płeć: Mężczyzna");
             }
-            Console.WriteLine("Największa liczba w tablicy: " + max);
-
-            Console.WriteLine("-------------------------------------------------------------");
-            int[] ile = new int[201];
-            int[,] indeks = new int[201, 2];
-            int suma = 0;
-
-            for (int i = 0; i < 10; i++)
+            //Data urodzenia
+            int rok = 0;
+            int miesiac = 0;
+            int dzien = 0;
+            int rokpesel = Convert.ToInt32(pesel[0].ToString()) * 10 + Convert.ToInt32(pesel[1].ToString());
+            //rok
+            if (Convert.ToInt32(pesel[0].ToString()) == 0)
             {
-                for (int j = 0; j < 10; j++)
-                {
-                    int liczba = tab[i, j];
-                    ile[liczba]++;
-                    suma += liczba;
+                rok = 2000 + rokpesel;
 
-                    if (ile[liczba] == 1)
-                    {
-                        indeks[liczba, 0] = i;
-                        indeks[liczba, 1] = j;
-                    }
-                }
             }
-
-            
-            Console.WriteLine("Liczby występujące tylko jeden raz:");
-            for (int liczba = 1; liczba < 201; liczba++)
+            else
             {
-                if (ile[liczba] == 1)
-                {
-                    Console.WriteLine($"Liczba {liczba}: wystąpienia = 1, indeks = " +
-                        $"[{indeks[liczba, 0]}, {indeks[liczba, 1]}]");
-                }
+                rok = 1900 + rokpesel;
+
             }
+            //miesiac
+            miesiac = Convert.ToInt32(pesel[3].ToString());
+            //dzien
+            dzien = Convert.ToInt32(pesel[4].ToString()) * 10 + Convert.ToInt32(pesel[5].ToString());
 
-            Console.WriteLine("-------------------------------------------------------------");
-            double srednia = (double)suma / (10 * 10);
-            int minRozne = int.MaxValue;
-            int maxRozne = int.MinValue;
-            int wierszMin = 0;
-            int wierszMax = 0;
-            double minRoznica = double.MaxValue;
-            int wierszSrednia = 0;
+            Console.WriteLine("Data urodzenia: {0}-{1}-{2}", dzien, miesiac, rok);
 
-            for (int i = 0; i < 10; i++)
+
+            //Wiek
+            int wiek = DateTime.Now.Year - rok;
+            if (DateTime.Now.Month < miesiac || (DateTime.Now.Month == miesiac && DateTime.Now.Day < dzien))
             {
-                bool[] jest = new bool[201];
-                int rozne = 0;
-                int sumaW = 0;
-
-                for (int j = 0; j < 10; j++)
-                {
-                    int liczba = tab[i, j];
-                    sumaW += liczba;
-
-                    if (!jest[liczba])
-                    {
-                        jest[liczba] = true;
-                        rozne++;
-                    }
-                }
-
-                if (rozne < minRozne)
-                {
-                    minRozne = rozne;
-                    wierszMin = i;
-                }
-
-                if (rozne > maxRozne)
-                {
-                    maxRozne = rozne;
-                    wierszMax = i;
-                }
-
-                double srW = (double)sumaW / 10;
-                double roznica = Math.Abs(srW - srednia);
-
-                if (roznica < minRoznica)
-                {
-                    minRoznica = roznica;
-                    wierszSrednia = i;
-                }
+                wiek -=1;
             }
-            
-            Console.WriteLine($"Wiersz z najmniejszą liczbą różnych elementów: {wierszMin} " + $"({minRozne})");
-            Console.WriteLine("-------------------------------------------------------------");
-            Console.WriteLine($"Wiersz z największą liczbą różnych elementów: {wierszMax} " + $"({maxRozne})");
-            Console.WriteLine("-------------------------------------------------------------");
-            Console.WriteLine($"Średnia całej tablicy: {srednia:F2}");
-            Console.WriteLine("-------------------------------------------------------------");
-            Console.WriteLine($"Wiersz ze średnią najbliższą średniej całej tablicy: {wierszSrednia}");
-            Console.WriteLine("-------------------------------------------------------------");
+            Console.WriteLine("Wiek: {0} lat", wiek);
+
+            //Do urodzin
+            DateTime dataUrodzin = new DateTime(rok, miesiac, dzien);
+            TimeSpan roznica = dataUrodzin.AddYears(wiek + 1) - DateTime.Now;
+            Console.WriteLine("Do najbliższych urodzin pozostało: {0} dni", roznica.Days);
 
         }
     }
