@@ -1,0 +1,154 @@
+// JAN PAWLIK
+using System;
+
+namespace _1
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            // ZADANIE 1
+            Console.WriteLine("____________________________");
+            Console.WriteLine("ZADANIE 1.");
+            Console.WriteLine("Wylosowane liczby: ");
+            Random random1 = new Random();
+            int[] tablica1 = new int[10];
+
+            for (int i = 0; i < tablica1.Length; i++) {
+                tablica1[i] = random1.Next(1, 31);
+            }
+
+            int suma = 0;
+            foreach (int wartosc in tablica1) {
+                Console.Write(wartosc + " ");
+                suma += wartosc;
+            }
+
+            Console.WriteLine();
+            Console.WriteLine("Suma: " + suma);
+
+
+            // ZADANIE 2
+            Console.WriteLine("____________________________");
+            Console.WriteLine("ZADANIE 2.");
+            Console.WriteLine("Tablica z liczbami (wylosowane): ");
+            Random random2 = new Random();
+            int[] tablica2 = new int[15];
+
+            for (int i = 0; i < tablica2.Length; i++) {
+                tablica2[i] = random2.Next(1, 31);
+            }
+
+            int parzyste = 0;
+            foreach (int wartosc in tablica2) {
+                Console.Write(wartosc + " ");
+                if (wartosc % 2 == 0) {
+                    parzyste++;
+                }
+            }
+
+            Console.WriteLine("\nLiczba parzystych: " + parzyste);
+
+
+            // ZADANIE 3
+            Console.WriteLine("____________________________");
+            Console.WriteLine("ZADANIE 3.");
+            Console.WriteLine("Tablica z liczbami (wylosowane): ");
+            Random random3 = new Random();
+            int[] tablica3 = new int[10];
+
+            for (int i = 0; i < tablica3.Length; i++) {
+                tablica3[i] = random3.Next(1, 51);
+            }
+
+            foreach (int wartosc in tablica3) {
+                Console.Write(wartosc + " ");
+            }
+
+            int min = tablica3[0];
+            int max = tablica3[0];
+
+            foreach (int liczba in tablica3) {
+                if (liczba < min) {
+                    min = liczba;
+                }
+                if (liczba > max) {
+                    max = liczba;
+                }
+            }
+
+            Console.WriteLine("\nWartosc minimalna: " + min);
+            Console.WriteLine("Wartosc maksymalna: " + max);
+
+
+            // ZADANIE 4
+            Console.WriteLine("____________________________");
+            Console.WriteLine("ZADANIE 4.");
+            Random random4 = new Random();
+            int los = 0;
+
+            while (los != 15) {
+                los = random4.Next(1, 21);
+                Console.WriteLine("Wylosowano: " + los);
+            }
+
+            Console.WriteLine("\nTrafiono 15!");
+
+
+            // ZADANIE 5
+            Console.WriteLine("____________________________");
+            Console.WriteLine("ZADANIE 5.");
+            int a, b, dzialanie;
+            Console.WriteLine("Wpisz liczbe a: ");
+            a = Convert.ToInt32(Console.ReadLine());
+            Console.WriteLine("Wpisz liczbe b: ");
+            b = Convert.ToInt32(Console.ReadLine());
+            Console.WriteLine("\nWybierz opcje: ");
+            Console.WriteLine("\t- 1 [dodawanie]");
+            Console.WriteLine("\t- 2 [odejmowanie]");
+            Console.WriteLine("\t- 3 [mnozenie]");
+            Console.WriteLine("\t- 4 [dzielenie]");
+            dzialanie = Convert.ToInt32(Console.ReadLine());
+
+            switch (dzialanie) {
+                case 1:
+                    Console.WriteLine(a + " + " + b + " = " + (a + b));
+                    break;
+
+                case 2:
+                    Console.WriteLine(a + " - " + b + " = " + (a - b));
+                    break;
+
+                case 3:
+                    Console.WriteLine(a + " * " + b + " = " + (a * b));
+                    break;
+
+                case 4:
+                    if (b != 0) {
+                        double wynik = (double)a / b;
+                        Console.WriteLine(a + " / " + b + " = " + wynik);
+                    } else {
+                        Console.WriteLine("Nie dziel przez 0!");
+                    }
+                    break;
+
+                default:
+                    Console.WriteLine("Nie ma takiej opcji.");
+                    break;
+            }
+
+
+            // ZADANIE 6
+            Console.WriteLine("____________________________");
+            Console.WriteLine("ZADANIE 6.");
+            int n;
+            n = Convert.ToInt32(Console.ReadLine());
+            int suma2 = 0;
+            for (int i = 1; i <= n; i++) {
+                suma2 = suma2 + i;
+                Console.Write(i + " ");
+            }
+            Console.WriteLine("\nSuma tych wyrazow: " + suma2);
+        }
+    }
+}
