@@ -1,0 +1,75 @@
+using System;
+
+namespace Zadanie_6_6
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            int[] liczby = new int[20];
+            Random r = new Random();
+
+            for (int i = 0; i < liczby.Length; i++)
+            {
+                liczby[i] = r.Next(1, 101);
+            }
+
+            Console.WriteLine("Wylosowane liczby:");
+            WyswietlTablice(liczby);
+
+            int[] parzyste = PobierzParzyste(liczby);
+            Console.WriteLine("\nLiczby parzyste:");
+            WyswietlTablice(parzyste);
+
+            int[] nieparzyste = PobierzNieparzyste(liczby);
+            Console.WriteLine("\nLiczby nieparzyste:");
+            WyswietlTablice(nieparzyste);
+
+            Console.ReadKey();
+        }
+
+        static int[] PobierzParzyste(int[] tablica)
+        {
+            int[] wynik = new int[tablica.Length];
+            int index = 0;
+
+            for (int i = 0; i < tablica.Length; i++)
+            {
+                if (tablica[i] % 2 == 0)
+                {
+                    wynik[index] = tablica[i];
+                    index++;
+                }
+            }
+            return wynik;
+        }
+
+        static int[] PobierzNieparzyste(int[] tablica)
+        {
+            int[] wynik = new int[tablica.Length];
+            int index = 0;
+
+            for (int i = 0; i < tablica.Length; i++)
+            {
+                if (tablica[i] % 2 != 0)
+                {
+                    wynik[index] = tablica[i];
+                    index++;
+                }
+            }
+            return wynik;
+        }
+
+        static void WyswietlTablice(int[] tablica)
+        {
+            for (int i = 0; i < tablica.Length; i++)
+            {
+                if (tablica[i] != 0)
+                {
+                    Console.Write(tablica[i] + " ");
+                }
+            }
+            Console.WriteLine();
+        }
+    }
+}

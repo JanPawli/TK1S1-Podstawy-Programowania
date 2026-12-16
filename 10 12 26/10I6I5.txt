@@ -1,0 +1,24 @@
+using System;
+
+namespace Zadanie_6_5
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            Console.Write("Podaj podstawę potęgi: ");
+            double podstawa = Convert.ToDouble(Console.ReadLine());
+
+            Console.Write("Podaj wykładnik potęgi: ");
+            double wykladnik = Convert.ToDouble(Console.ReadLine());
+
+            Console.WriteLine("Wynik potęgowania: " + potega(podstawa, wykladnik));
+            Console.ReadKey();
+        }
+
+        static double potega(double a, double b)
+        {
+            return Math.Pow(a, b);
+        }
+    }
+}
