@@ -1,5 +1,6 @@
 ﻿// JAN PAWLIK
 using System;
+using System.ComponentModel.Design;
 
 namespace _1
 {
@@ -7,96 +8,169 @@ namespace _1
     {
         static void Main(string[] args)
         {
-            // ZADANIE 8.1
-            /*Napisz program, który poprosi użytkownika o wprowadzenie numeru pesel, a następnie sprawdzi jego 
-            poprawność, wyświetli informację czy należy on do kobiety czy mężczyzny, wyświetli datę urodzenia, 
-            policzy i wyświetli wiek oraz informację, ile dni zostało do jego najbliższych urodzin.
-            */
+            //6.1
+            double a, b;
+            Console.WriteLine("Podaj długość boku a: ");
+            a = Convert.ToDouble(Console.ReadLine());
+            Console.WriteLine("Podaj długość boku b: ");
+            b = Convert.ToDouble(Console.ReadLine());
 
-            string pesel;
-            Console.WriteLine("Podaj numer PESEL: ");
-            pesel = Console.ReadLine();
+            PoleObw(a, b);
 
-            if (string.IsNullOrWhiteSpace(pesel) || pesel.Length != 11)
+            //6.2
+            Console.WriteLine("\nIlość lat od chrztu Polski: " + IleLat());
+
+            //6.3
+            double liczba;
+            int potega;
+            Console.WriteLine("\nPodaj liczbę: ");
+            liczba = Convert.ToDouble(Console.ReadLine());
+            Console.WriteLine("Podaj potęgę: ");
+            potega = Convert.ToInt32(Console.ReadLine());
+
+            Console.WriteLine("Wynik potęgowania [" + liczba + "^" + potega + "]: " + Potegowanie(liczba, potega));
+
+            //6.4
+            double km;
+            Console.WriteLine("\nPodaj ilość kilometrów: ");
+            km = Convert.ToDouble(Console.ReadLine());
+            Console.WriteLine(km + "km = " + kmtomile(km) + " mil");
+
+            //6.5
+            double liczba5;
+            int wykladnik;
+            Console.WriteLine("\nPodaj liczbę: ");
+            liczba5 = Convert.ToDouble(Console.ReadLine());
+            Console.WriteLine("Podaj wykładnik: ");
+            wykladnik = Convert.ToInt32(Console.ReadLine());
+            Console.WriteLine("Wynik potęgowania [" + liczba5 + "^" + wykladnik + "]: " + Potegowanie2(liczba5, wykladnik));
+
+            //6.6
+            int[] tablica6 = new int[20];
+            Random r = new Random();
+            for (int i = 0; i < tablica6.Length; i++)
             {
-                Console.WriteLine("Niepoprawny numer PESEL. Powinien mieć dokładnie 11 znaków.");
-                return;
+                tablica6[i] = r.Next();
             }
-
-            for (int i = 0; i < 11; i++)
+            Console.WriteLine("\nWylosowane liczby: ");
+            Console.WriteLine();
+            foreach(int liczby in tablica6)
             {
-                if (!char.IsDigit(pesel[i]))
+                Console.Write(liczby + " ");
+            }
+            Console.WriteLine();
+
+            Console.WriteLine("\nWylosowane liczby parzyste: ");
+            for (int i = 0; i < Parzyste(tablica6).Length; i++)
+            {
+                if (Parzyste(tablica6)[i] != 0)
                 {
-                    Console.WriteLine("Niepoprawny numer PESEL. Powinien składać się wyłącznie z cyfr.");
-                    return;
+                    Console.Write(Parzyste(tablica6)[i] + " ");
+                }
+            }
+            Console.WriteLine("\n\nWylosowane liczby nieparzyste: ");
+            for (int i = 0; i < Nieparzyste(tablica6).Length; i++)
+            {
+                if (Nieparzyste(tablica6)[i] != 0)
+                {
+                    Console.Write(Nieparzyste(tablica6)[i] + " ");
                 }
             }
 
-            int[] wagi = { 1, 3, 7, 9, 1, 3, 7, 9, 1, 3 };
-            int sumaKontrolna = 0;
-            for (int i = 0; i < 10; i++)
-            {
-                int cyfra = pesel[i] - '0';
-                sumaKontrolna += cyfra * wagi[i];
-            }
-
-            int ostatniaCyfra = pesel[10] - '0';
-            int cyfraKontrolna = (10 - (sumaKontrolna % 10)) % 10;
-
-            if (cyfraKontrolna != ostatniaCyfra)
-            {
-                Console.WriteLine("Niepoprawny numer PESEL. Nieprawidłowa cyfra kontrolna.");
-                return;
-            }
-            Console.WriteLine("Poprawny numer PESEL.");
-            Console.WriteLine("\n\nIDENTYFIKACJA PODANEGO PESELU [" + pesel + "]-----------------------");
-
-            //Płeć
-            if (pesel[9] % 2 == 0)
-            {
-                Console.WriteLine("Płeć: Kobieta");
-            }
-            else
-            {
-                Console.WriteLine("Płeć: Mężczyzna");
-            }
-            //Data urodzenia
-            int rok = 0;
-            int miesiac = 0;
-            int dzien = 0;
-            int rokpesel = Convert.ToInt32(pesel[0].ToString()) * 10 + Convert.ToInt32(pesel[1].ToString());
-            //rok
-            if (Convert.ToInt32(pesel[0].ToString()) == 0)
-            {
-                rok = 2000 + rokpesel;
-
-            }
-            else
-            {
-                rok = 1900 + rokpesel;
-
-            }
-            //miesiac
-            miesiac = Convert.ToInt32(pesel[3].ToString());
-            //dzien
-            dzien = Convert.ToInt32(pesel[4].ToString()) * 10 + Convert.ToInt32(pesel[5].ToString());
-
-            Console.WriteLine("Data urodzenia: {0}-{1}-{2}", dzien, miesiac, rok);
-
-
-            //Wiek
-            int wiek = DateTime.Now.Year - rok;
-            if (DateTime.Now.Month < miesiac || (DateTime.Now.Month == miesiac && DateTime.Now.Day < dzien))
-            {
-                wiek -=1;
-            }
-            Console.WriteLine("Wiek: {0} lat", wiek);
-
-            //Do urodzin
-            DateTime dataUrodzin = new DateTime(rok, miesiac, dzien);
-            TimeSpan roznica = dataUrodzin.AddYears(wiek + 1) - DateTime.Now;
-            Console.WriteLine("Do najbliższych urodzin pozostało: {0} dni", roznica.Days);
+            //6.7
+            /*Napisz  program,  który  użytkownika  dane  5  osób:  imię i  nazwisko.  Następnie  utworzy  dwie  tablice  do  których
+            zapisze  odpowiednio  imiona  i  nazwiska.  W  kolejnym  etapie  program  wylosuje  imię z  jednej  tablicy  i  nazwisko
+            z  drugiej  tablicy  i  wyświetli  je.  Zadeklaruj  w  programie  trzy  metody*/
+            string[] imiona = new string[5];
+            string[] nazwiska = new string[5];
+            wpiszDotablicy(imiona, nazwiska);
 
         }
+static void PoleObw(double a, double b)
+{
+Console.WriteLine("Pole prostokąta wynosi: " + a * b);
+Console.WriteLine("Obwód prostokąta wynosi: " + 2 * (a + b));
+}
+static int IleLat()
+{
+int rok = 966;
+int obecnyRok = DateTime.Now.Year;
+int lata = obecnyRok - rok;
+return lata;
+}
+static int Potegowanie(double liczba, int potega)
+{
+int wynik = 1;
+if(potega == 0)
+{
+    wynik = 1;
+}
+else if (potega > 0)
+{
+    for (int i = 0; i < potega; i++)
+    {
+        wynik *= (int)liczba;
     }
+}
+else
+{
+    for (int i = 0; i < -potega; i++)
+    {
+        wynik *= (int)liczba;
+    }
+    wynik = 1 / wynik;
+}
+return wynik;
+}
+static double kmtomile(double km)
+{
+return km / 1.60934;
+}
+static double Potegowanie2(double a, int b)
+{
+return Math.Pow(a, b);
+}
+static int[] Parzyste(int[] tablica)
+{
+int[] parzyste = new int[20];
+int index = 0;
+
+for (int i = 0; i < tablica.Length; i++)
+{
+if (tablica[i] % 2 == 0)
+{
+parzyste[index] = tablica[i];
+index++;
+}
+}
+
+return parzyste;
+}
+
+static int[] Nieparzyste(int[] tablica)
+{
+int[] nieparzyste = new int[20];
+int index = 0;
+
+for (int i = 0; i < tablica.Length; i++)
+{
+if (tablica[i] % 2 != 0)
+{
+nieparzyste[index] = tablica[i];
+index++;
+}
+}
+
+return nieparzyste;
+}
+static void wpiszDotablicy(string[] imiona, string[] nazwiska)
+        {
+            for(int i = 0; i < imiona.Length; i++)
+            {
+                Console.WriteLine("Podaj imię osoby " + (i + 1) + ": ");
+                imiona[i] = Console.ReadLine();
+                Console.WriteLine("Podaj nazwisko osoby " + (i + 1) + ": ");
+                nazwiska[i] = Console.ReadLine();
+            }
+        }
 }

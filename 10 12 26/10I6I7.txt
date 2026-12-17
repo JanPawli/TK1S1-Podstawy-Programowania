@@ -1,0 +1,44 @@
+using System;
+
+namespace Zadanie_6_7
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            string[] imiona = new string[5];
+            string[] nazwiska = new string[5];
+
+            WczytajDane(imiona, nazwiska);
+            string wylosowanaOsoba = LosujOsobe(imiona, nazwiska);
+            WyswietlOsobe(wylosowanaOsoba);
+
+            Console.ReadKey();
+        }
+
+        static void WczytajDane(string[] imiona, string[] nazwiska)
+        {
+            for (int i = 0; i < imiona.Length; i++)
+            {
+                Console.Write("Podaj imię osoby " + (i + 1) + ": ");
+                imiona[i] = Console.ReadLine();
+                Console.Write("Podaj nazwisko osoby " + (i + 1) + ": ");
+                nazwiska[i] = Console.ReadLine();
+            }
+        }
+
+        static string LosujOsobe(string[] imiona, string[] nazwiska)
+        {
+            Random r = new Random();
+            int losImie = r.Next(0, imiona.Length);
+            int losNazwisko = r.Next(0, nazwiska.Length);
+
+            return imiona[losImie] + " " + nazwiska[losNazwisko];
+        }
+
+        static void WyswietlOsobe(string osoba)
+        {
+            Console.WriteLine("\nWylosowana osoba: " + osoba);
+        }
+    }
+}
