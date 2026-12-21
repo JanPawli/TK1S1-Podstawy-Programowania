@@ -27,7 +27,7 @@ public class Automat {
             Console.WriteLine("\t\tAutomat VENDING PRO");
             Console.WriteLine("_________________________________________");
 
-            Console.WriteLine("\n> Wybierz kategorie (pozostaly limit): ");
+            Console.WriteLine("\n> Wybierz kategorie (pozostaly limit dzienny): ");
             for (int k = 0; k < 4; k++) {
                 int wKoszyku = 0;
                 for (int i = 0; i < 10; i++) {
@@ -39,7 +39,7 @@ public class Automat {
                 Console.WriteLine("\t" + (k + 1) + ". " + kategorie[k] + " (" + zostalo + " szt.)");
             }
 
-            Console.WriteLine("\t5. Nastepny klient");
+            Console.WriteLine("\t5. Nastepny dzien");
             Console.WriteLine("\t6. Koszyk i platnosc");
             Console.WriteLine("\t0. Wylacz automat");
 
@@ -70,7 +70,7 @@ public class Automat {
                     for (int k = 0; k < 4; k++) {
                         kupiono[k] = 0;
                     }
-                    Console.WriteLine("\n> Zapraszamy nastepnego klienta!");
+                    Console.WriteLine("\n> Rozpoczeto nowy dzien! Limity zostaly zresetowane.");
                 }
 
                 if (!Console.IsInputRedirected) {
@@ -190,6 +190,8 @@ public class Automat {
                             }
                             zaplacono = true;
                         }
+                    } else if (metoda != "0") {
+                        Console.WriteLine("\n> Niepoprawna metoda platnosci!");
                     }
 
                     if (zaplacono) {
@@ -203,6 +205,8 @@ public class Automat {
                             }
                         }
                     }
+                } else if (decyzja != "0") {
+                    Console.WriteLine("\n> Niepoprawny wybor!");
                 }
 
                 if (!Console.IsInputRedirected) {
@@ -230,7 +234,7 @@ public class Automat {
             }
 
             if (kupiono[kat] + wKoszykuKat >= limity[kat]) {
-                Console.WriteLine("\n> Wykorzystales limit dla tej kategorii!");
+                Console.WriteLine("\n> Wykorzystales limit dzienny dla tej kategorii!");
                 if (!Console.IsInputRedirected) {
                     Console.Write("\nNacisnij Enter...");
                     Console.ReadLine();
