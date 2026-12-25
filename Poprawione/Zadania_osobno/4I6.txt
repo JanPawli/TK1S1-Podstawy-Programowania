@@ -1,0 +1,40 @@
+// JAN PAWLIK
+using System;
+
+namespace _1
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            // ZADANIE 4.6
+            /* Utwórz program, który sprawdzi, czy podane przez użytkownika słowo jest
+            palindromem. Palindromem to słowo, które czytane „od lewej do prawej” i „od prawej
+            do lewej” jest takie samo, np. kajak, kot, sos, ada. */
+
+            Console.WriteLine("Podaj słowo:");
+            string oryginalneSlowo = (Console.ReadLine() ?? "").Trim();
+            string slowo = oryginalneSlowo.ToLower();
+
+            bool palindrom = slowo.Length > 0;
+
+            for (int i = 0; i < slowo.Length / 2; i++)
+            {
+                if (slowo[i] != slowo[slowo.Length - 1 - i])
+                {
+                    palindrom = false;
+                    break;
+                }
+            }
+
+            if (palindrom)
+            {
+                Console.WriteLine("Słowo [" + oryginalneSlowo + "] jest palindromem.");
+            }
+            else
+            {
+                Console.WriteLine("Słowo [" + oryginalneSlowo + "] nie jest palindromem.");
+            }
+        }
+    }
+}

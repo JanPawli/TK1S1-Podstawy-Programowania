@@ -1,0 +1,86 @@
+// JAN PAWLIK
+using System;
+
+namespace _1
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            // ZADANIE 4.3
+            /* Napisz program, który sprawdza czy w podanej przez użytkownika 6-cyfrowej liczbie jest więcej
+            cyfr parzystych, czy nieparzystych. Program ma wypisać, ile ich jest i wypisać je. */
+
+            string liczba;
+            int parzyste = 0;
+            int nieparzyste = 0;
+
+            while (true)
+            {
+                Console.WriteLine("Podaj 6-cyfrową liczbę:");
+                liczba = (Console.ReadLine() ?? "").Trim();
+
+                bool poprawna = liczba.Length == 6;
+                for (int i = 0; i < liczba.Length && poprawna; i++)
+                {
+                    if (!char.IsDigit(liczba[i]))
+                    {
+                        poprawna = false;
+                    }
+                }
+
+                if (poprawna)
+                {
+                    break;
+                }
+
+                Console.WriteLine("Błąd! Wpisany ciąg musi składać się z dokładnie 6 cyfr.");
+            }
+
+            for (int i = 0; i < liczba.Length; i++)
+            {
+                if ((liczba[i] - '0') % 2 == 0)
+                {
+                    parzyste++;
+                }
+                else
+                {
+                    nieparzyste++;
+                }
+            }
+
+            Console.WriteLine("Liczba cyfr parzystych: " + parzyste + ". A są to:");
+            for (int i = 0; i < liczba.Length; i++)
+            {
+                if ((liczba[i] - '0') % 2 == 0)
+                {
+                    Console.Write(liczba[i] + " ");
+                }
+            }
+            Console.WriteLine();
+
+            Console.WriteLine("Liczba cyfr nieparzystych: " + nieparzyste + ". A są to:");
+            for (int i = 0; i < liczba.Length; i++)
+            {
+                if ((liczba[i] - '0') % 2 == 1)
+                {
+                    Console.Write(liczba[i] + " ");
+                }
+            }
+            Console.WriteLine();
+
+            if (parzyste > nieparzyste)
+            {
+                Console.WriteLine("Więcej jest cyfr parzystych.");
+            }
+            else if (nieparzyste > parzyste)
+            {
+                Console.WriteLine("Więcej jest cyfr nieparzystych.");
+            }
+            else
+            {
+                Console.WriteLine("Cyfr parzystych i nieparzystych jest tyle samo.");
+            }
+        }
+    }
+}

@@ -1,0 +1,74 @@
+// JAN PAWLIK
+using System;
+
+namespace _1
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            // ZADANIE 3.3.5
+            // Napisz program - grę, która będzie polegać na odgadywaniu liter w słowie. Na początku program
+            // wyświetla tyle gwiazdek ile jest liter w słowie. Gracz podaje literę z klawiatury i jeśli dana litera jest,
+            // pojawia się w odpowiednim miejscu w słowie. I tak aż użytkownik odgadnie hasło.
+
+            string haslo = "Haslo";
+            string hasloMale = haslo.ToLower();
+
+            string hash = "";
+            string znaleziona = "";
+            bool wygrana = false;
+
+            for (int i = 0; i < haslo.Length; i++)
+            {
+                znaleziona += "0";
+                hash += "*";
+            }
+
+            Console.WriteLine(hash);
+
+            do
+            {
+                Console.WriteLine("Wprowadź jedną literę:");
+                string wejscie = (Console.ReadLine() ?? "").Trim().ToLower();
+
+                if (wejscie.Length != 1)
+                {
+                    Console.WriteLine("Błąd! Wprowadź dokładnie jeden znak.");
+                    continue;
+                }
+
+                char szukana = wejscie[0];
+                hash = "";
+
+                for (int i = 0; i < haslo.Length; i++)
+                {
+                    if (hasloMale[i] == szukana)
+                    {
+                        znaleziona = znaleziona.Remove(i, 1);
+                        znaleziona = znaleziona.Insert(i, "1");
+                    }
+
+                    if (znaleziona[i] == '1')
+                    {
+                        hash += haslo[i];
+                    }
+                    else
+                    {
+                        hash += "*";
+                    }
+                }
+
+                Console.WriteLine(hash);
+
+                if (hash == haslo)
+                {
+                    wygrana = true;
+                }
+
+            } while (!wygrana);
+
+            Console.WriteLine("BRAWO WYGRAŁEŚ!");
+        }
+    }
+}

@@ -1,0 +1,56 @@
+// JAN PAWLIK
+using System;
+
+namespace _1
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            // ZADANIE 3.3.3
+            // Napisz program, który pobiera z klawiatury liczbę naturalną i oblicza wszystkie jej podzielniki, lub stwierdza że jest to liczba pierwsza.
+
+            Console.WriteLine("Podaj liczbę, którą chcesz sprawdzić, czy jest pierwsza oraz wyświetlić jej dzielniki:");
+
+            int liczba;
+            bool pierwsza = true;
+            liczba = Convert.ToInt32(Console.ReadLine());
+
+            if (liczba <= 1)
+            {
+                pierwsza = false;
+            }
+
+            if (liczba <= 0)
+            {
+                Console.WriteLine("Podana liczba nie jest dodatnią liczbą naturalną.");
+            }
+            else
+            {
+                Console.WriteLine("\nDzielniki to:");
+                Console.WriteLine(liczba + "/1");
+                for (int b = 2; b < liczba; b++)
+                {
+                    if (liczba % b == 0)
+                    {
+                        Console.WriteLine(liczba + "/" + b);
+                        pierwsza = false;
+                    }
+                }
+                if (liczba > 1)
+                {
+                    Console.WriteLine(liczba + "/" + liczba);
+                }
+            }
+
+            if (pierwsza)
+            {
+                Console.WriteLine("Liczba " + liczba + " jest liczbą pierwszą.");
+            }
+            else
+            {
+                Console.WriteLine("Liczba " + liczba + " nie jest liczbą pierwszą.");
+            }
+        }
+    }
+}

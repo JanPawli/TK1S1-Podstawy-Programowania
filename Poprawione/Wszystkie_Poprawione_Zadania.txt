@@ -1,0 +1,840 @@
+Jan Pawlik
+
+
+Zadanie 2.6
+
+using System;
+
+namespace _1
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            int liczba;
+
+            Console.WriteLine("Podaj liczbę 1 lub 2:");
+            liczba = Convert.ToInt32(Console.ReadLine());
+
+            if (liczba == 1)
+            {
+                Console.WriteLine("Wybrałeś liczbę 1");
+            }
+            else if (liczba == 2)
+            {
+                Console.WriteLine("Wybrałeś liczbę 2");
+            }
+            else
+            {
+                Console.WriteLine("Błąd! Podano liczbę inną niż 1 lub 2.");
+            }
+        }
+    }
+}
+
+
+Zadanie 2.8
+
+using System;
+
+namespace _1
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            int a, b, c;
+
+            Console.WriteLine("Podaj wartość a dla której chcesz sprawdzić trójkę pitagorejską:");
+            a = Convert.ToInt32(Console.ReadLine());
+            Console.WriteLine("Podaj wartość b:");
+            b = Convert.ToInt32(Console.ReadLine());
+            Console.WriteLine("Podaj wartość c:");
+            c = Convert.ToInt32(Console.ReadLine());
+
+            if (a <= 0 || b <= 0 || c <= 0)
+            {
+                Console.WriteLine("Błąd! Liczby muszą być dodatnie (większe od zera), więc {0}, {1}, {2} nie tworzą trójki pitagorejskiej.", a, b, c);
+            }
+            else if ((a * a + b * b == c * c) || (a * a + c * c == b * b) || (b * b + c * c == a * a))
+            {
+                Console.WriteLine("Trójka liczb {0}, {1}, {2} jest trójką pitagorejską.", a, b, c);
+            }
+            else
+            {
+                Console.WriteLine("Trójka liczb {0}, {1}, {2} nie jest trójką pitagorejską.", a, b, c);
+            }
+        }
+    }
+}
+
+
+Zadanie 3.3.1
+
+using System;
+
+namespace _1
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            string tekst;
+            int ilosc = 0;
+
+            Console.WriteLine("Wpisz tekst, w którym chcesz policzyć literę 'a':");
+            tekst = (Console.ReadLine() ?? "").ToLower();
+
+            for (int i = 0; i < tekst.Length; i++)
+            {
+                if (tekst[i] == 'a')
+                {
+                    ilosc++;
+                }
+            }
+
+            Console.WriteLine("Liczba wystąpień litery 'a' (i 'A'): " + ilosc);
+        }
+    }
+}
+
+
+Zadanie 3.3.3
+
+using System;
+
+namespace _1
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            Console.WriteLine("Podaj liczbę, którą chcesz sprawdzić, czy jest pierwsza oraz wyświetlić jej dzielniki:");
+
+            int liczba;
+            bool pierwsza = true;
+            liczba = Convert.ToInt32(Console.ReadLine());
+
+            if (liczba <= 1)
+            {
+                pierwsza = false;
+            }
+
+            if (liczba <= 0)
+            {
+                Console.WriteLine("Podana liczba nie jest dodatnią liczbą naturalną.");
+            }
+            else
+            {
+                Console.WriteLine("\nDzielniki to:");
+                Console.WriteLine(liczba + "/1");
+                for (int b = 2; b < liczba; b++)
+                {
+                    if (liczba % b == 0)
+                    {
+                        Console.WriteLine(liczba + "/" + b);
+                        pierwsza = false;
+                    }
+                }
+                if (liczba > 1)
+                {
+                    Console.WriteLine(liczba + "/" + liczba);
+                }
+            }
+
+            if (pierwsza)
+            {
+                Console.WriteLine("Liczba " + liczba + " jest liczbą pierwszą.");
+            }
+            else
+            {
+                Console.WriteLine("Liczba " + liczba + " nie jest liczbą pierwszą.");
+            }
+        }
+    }
+}
+
+
+Zadanie 3.3.4
+
+using System;
+
+namespace _1
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            int rozmiar;
+
+            Console.WriteLine("Podaj rozmiar kwadratu (liczbę całkowitą większą od 0):");
+            while (!int.TryParse(Console.ReadLine(), out rozmiar) || rozmiar <= 0)
+            {
+                Console.WriteLine("Błąd! Podany rozmiar musi być liczbą całkowitą większą od zera. Podaj ponownie:");
+            }
+
+            for (int i = 0; i < rozmiar; i++)
+            {
+                for (int j = 0; j < rozmiar; j++)
+                {
+                    Console.Write("*");
+                }
+                Console.WriteLine();
+            }
+        }
+    }
+}
+
+
+Zadanie 3.3.5
+
+using System;
+
+namespace _1
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            string haslo = "Haslo";
+            string hasloMale = haslo.ToLower();
+
+            string hash = "";
+            string znaleziona = "";
+            bool wygrana = false;
+
+            for (int i = 0; i < haslo.Length; i++)
+            {
+                znaleziona += "0";
+                hash += "*";
+            }
+
+            Console.WriteLine(hash);
+
+            do
+            {
+                Console.WriteLine("Wprowadź jedną literę:");
+                string wejscie = (Console.ReadLine() ?? "").Trim().ToLower();
+
+                if (wejscie.Length != 1)
+                {
+                    Console.WriteLine("Błąd! Wprowadź dokładnie jeden znak.");
+                    continue;
+                }
+
+                char szukana = wejscie[0];
+                hash = "";
+
+                for (int i = 0; i < haslo.Length; i++)
+                {
+                    if (hasloMale[i] == szukana)
+                    {
+                        znaleziona = znaleziona.Remove(i, 1);
+                        znaleziona = znaleziona.Insert(i, "1");
+                    }
+
+                    if (znaleziona[i] == '1')
+                    {
+                        hash += haslo[i];
+                    }
+                    else
+                    {
+                        hash += "*";
+                    }
+                }
+
+                Console.WriteLine(hash);
+
+                if (hash == haslo)
+                {
+                    wygrana = true;
+                }
+
+            } while (!wygrana);
+
+            Console.WriteLine("BRAWO WYGRAŁEŚ!");
+        }
+    }
+}
+
+
+Zadanie 4.2
+
+using System;
+
+namespace _1
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            double a, b, c, max;
+
+            Console.WriteLine("Podaj pierwszą liczbę:");
+            a = Convert.ToDouble(Console.ReadLine());
+            Console.WriteLine("Podaj drugą liczbę:");
+            b = Convert.ToDouble(Console.ReadLine());
+            Console.WriteLine("Podaj trzecią liczbę:");
+            c = Convert.ToDouble(Console.ReadLine());
+
+            if (a >= b && a >= c)
+            {
+                max = a;
+            }
+            else if (b >= a && b >= c)
+            {
+                max = b;
+            }
+            else
+            {
+                max = c;
+            }
+
+            Console.WriteLine("Największa liczba to: " + max);
+        }
+    }
+}
+
+
+Zadanie 4.3
+
+using System;
+
+namespace _1
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            string liczba;
+            int parzyste = 0;
+            int nieparzyste = 0;
+
+            while (true)
+            {
+                Console.WriteLine("Podaj 6-cyfrową liczbę:");
+                liczba = (Console.ReadLine() ?? "").Trim();
+
+                bool poprawna = liczba.Length == 6;
+                for (int i = 0; i < liczba.Length && poprawna; i++)
+                {
+                    if (!char.IsDigit(liczba[i]))
+                    {
+                        poprawna = false;
+                    }
+                }
+
+                if (poprawna)
+                {
+                    break;
+                }
+
+                Console.WriteLine("Błąd! Wpisany ciąg musi składać się z dokładnie 6 cyfr.");
+            }
+
+            for (int i = 0; i < liczba.Length; i++)
+            {
+                if ((liczba[i] - '0') % 2 == 0)
+                {
+                    parzyste++;
+                }
+                else
+                {
+                    nieparzyste++;
+                }
+            }
+
+            Console.WriteLine("Liczba cyfr parzystych: " + parzyste + ". A są to:");
+            for (int i = 0; i < liczba.Length; i++)
+            {
+                if ((liczba[i] - '0') % 2 == 0)
+                {
+                    Console.Write(liczba[i] + " ");
+                }
+            }
+            Console.WriteLine();
+
+            Console.WriteLine("Liczba cyfr nieparzystych: " + nieparzyste + ". A są to:");
+            for (int i = 0; i < liczba.Length; i++)
+            {
+                if ((liczba[i] - '0') % 2 == 1)
+                {
+                    Console.Write(liczba[i] + " ");
+                }
+            }
+            Console.WriteLine();
+
+            if (parzyste > nieparzyste)
+            {
+                Console.WriteLine("Więcej jest cyfr parzystych.");
+            }
+            else if (nieparzyste > parzyste)
+            {
+                Console.WriteLine("Więcej jest cyfr nieparzystych.");
+            }
+            else
+            {
+                Console.WriteLine("Cyfr parzystych i nieparzystych jest tyle samo.");
+            }
+        }
+    }
+}
+
+
+Zadanie 4.4
+
+using System;
+
+namespace _1
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            int n;
+            Console.WriteLine("Podaj liczbę n:");
+            while (!int.TryParse(Console.ReadLine(), out n) || n <= 0)
+            {
+                Console.WriteLine("Błąd! Podaj liczbę całkowitą dodatnią n:");
+            }
+
+            double wynik = 0;
+
+            for (int i = 1; i <= n; i++)
+            {
+                wynik += 1.0 / i;
+            }
+
+            Console.WriteLine("Suma wyrażenia: " + wynik);
+        }
+    }
+}
+
+
+Zadanie 4.6
+
+using System;
+
+namespace _1
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            Console.WriteLine("Podaj słowo:");
+            string oryginalneSlowo = (Console.ReadLine() ?? "").Trim();
+            string slowo = oryginalneSlowo.ToLower();
+
+            bool palindrom = slowo.Length > 0;
+
+            for (int i = 0; i < slowo.Length / 2; i++)
+            {
+                if (slowo[i] != slowo[slowo.Length - 1 - i])
+                {
+                    palindrom = false;
+                    break;
+                }
+            }
+
+            if (palindrom)
+            {
+                Console.WriteLine("Słowo [" + oryginalneSlowo + "] jest palindromem.");
+            }
+            else
+            {
+                Console.WriteLine("Słowo [" + oryginalneSlowo + "] nie jest palindromem.");
+            }
+        }
+    }
+}
+
+
+Zadanie 4.7
+
+using System;
+
+namespace _1
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            char litera;
+
+            for (int i = 97; i <= 122; i++)
+            {
+                litera = (char)i;
+                Console.Write(litera + " ");
+            }
+            Console.WriteLine();
+
+            for (int i = 122; i >= 97; i--)
+            {
+                litera = (char)i;
+                Console.Write(litera + " ");
+            }
+            Console.WriteLine();
+
+            for (int i = 97; i <= 122; i++)
+            {
+                litera = (char)i;
+                Console.Write(litera + " ");
+                Console.Write("0 ");
+                i++;
+            }
+            Console.WriteLine();
+        }
+    }
+}
+
+
+Zadanie 5_4_6
+
+using System;
+
+namespace _1
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            string[] baza_slow = new string[20]
+            {
+                "Komputer", "Klawiatura", "Telefon", "Samolot", "Rower",
+                "Szkola", "Biblioteka", "Lodowka", "Okulary", "Gitara",
+                "Kalendarz", "Poduszka", "Latarka", "Ksiezyc", "Wulkan",
+                "Parasol", "Kanapka", "Zegar", "Zolw", "Tornado"
+            };
+
+            Random r = new Random();
+
+            int indeks_szukanej = r.Next(0, baza_slow.Length);
+            string haslo = baza_slow[indeks_szukanej];
+            string hasloMale = haslo.ToLower();
+
+            char[] hash = new char[haslo.Length];
+
+            for (int i = 0; i < haslo.Length; i++)
+            {
+                hash[i] = '*';
+            }
+
+            while (true)
+            {
+                Console.WriteLine(hash);
+
+                Console.Write("Podaj literę: ");
+                string wejscie = (Console.ReadLine() ?? "").Trim().ToLower();
+
+                if (wejscie.Length != 1)
+                {
+                    Console.WriteLine("Błąd! Podaj dokładnie jedną literę.");
+                    continue;
+                }
+
+                char szukana_litera = wejscie[0];
+
+                for (int i = 0; i < haslo.Length; i++)
+                {
+                    if (hasloMale[i] == szukana_litera)
+                    {
+                        hash[i] = haslo[i];
+                    }
+                }
+
+                string aktualne_haslo = new string(hash);
+
+                if (aktualne_haslo == haslo)
+                {
+                    break;
+                }
+            }
+
+            Console.WriteLine();
+            Console.WriteLine("WYGRAŁEŚ! HASŁO TO: " + haslo);
+        }
+    }
+}
+
+
+Zadanie 5_4_7
+
+using System;
+
+namespace _1
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            int[] tablica = new int[6];
+
+            Random r = new Random();
+
+            for (int i = 0; i < tablica.Length; i++)
+            {
+                int wylosowana;
+                bool duplikat;
+
+                do
+                {
+                    wylosowana = r.Next(1, 50);
+                    duplikat = false;
+
+                    for (int j = 0; j < i; j++)
+                    {
+                        if (tablica[j] == wylosowana)
+                        {
+                            duplikat = true;
+                            break;
+                        }
+                    }
+                } while (duplikat);
+
+                tablica[i] = wylosowana;
+            }
+
+            Console.WriteLine("Wylosowane liczby to:");
+            foreach (int liczba in tablica)
+            {
+                Console.Write(liczba + " ");
+            }
+            Console.WriteLine();
+        }
+    }
+}
+
+
+Zadanie 5_4_8
+
+using System;
+
+namespace _1
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            int[] tablica = new int[20];
+
+            Random r = new Random();
+            for (int i = 0; i < tablica.Length; i++)
+            {
+                tablica[i] = r.Next(0, 101);
+            }
+
+            Console.WriteLine("Wylosowane liczby to:");
+            foreach (int liczba in tablica)
+            {
+                Console.Write(liczba + " ");
+            }
+            Console.WriteLine();
+            Console.WriteLine();
+            Console.WriteLine("Wylosowane liczby w kolejności odwróconej to:");
+            for (int i = tablica.Length - 1; i >= 0; i--)
+            {
+                Console.Write(tablica[i] + " ");
+            }
+            Console.WriteLine();
+        }
+    }
+}
+
+
+Zadanie 5_4_9
+
+using System;
+
+namespace _1
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            string[,] halny = new string[8, 2];
+            halny[0, 0] = "Poznań Główny";     halny[0, 1] = "05:43";
+            halny[1, 0] = "Kościan";           halny[1, 1] = "06:05";
+            halny[2, 0] = "Leszno";            halny[2, 1] = "06:22";
+            halny[3, 0] = "Rawicz";            halny[3, 1] = "06:39";
+            halny[4, 0] = "Żmigród";           halny[4, 1] = "06:49";
+            halny[5, 0] = "Oborniki Śląskie";  halny[5, 1] = "07:02";
+            halny[6, 0] = "Wrocław Mikołajów"; halny[6, 1] = "07:15";
+            halny[7, 0] = "Wrocław Główny";    halny[7, 1] = "07:21";
+
+            Console.WriteLine("ROZKŁAD JAZDY POCIĄGU IC 73150 HALNY (Poznań Gł -> Wrocław Gł)");
+            Console.WriteLine();
+
+            for (int i = 0; i < halny.GetLength(0); i++)
+            {
+                for (int j = 0; j < halny.GetLength(1); j++)
+                {
+                    if (j == 1)
+                    {
+                        Console.Write(" - " + halny[i, j] + "*");
+                    }
+                    else
+                    {
+                        Console.Write(halny[i, j]);
+                    }
+                }
+                Console.WriteLine();
+            }
+
+            Console.WriteLine();
+            Console.WriteLine("* - godziny na pewno ulegną zmianie (opóźnienie)");
+        }
+    }
+}
+
+
+Zadanie 6_6
+
+using System;
+using System.Collections.Generic;
+
+namespace _1
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            Random r = new Random();
+            int[] tab1 = new int[10];
+
+            for (int i = 0; i < tab1.Length; i++)
+            {
+                tab1[i] = r.Next(10, 91);
+            }
+
+            Console.WriteLine("Tablica pierwsza (tab1):");
+            foreach (int x in tab1)
+            {
+                Console.Write(x + " ");
+            }
+            Console.WriteLine();
+
+            List<int> listaTab2 = new List<int>();
+            foreach (int x in tab1)
+            {
+                if (x % 3 == 0)
+                {
+                    listaTab2.Add(x);
+                }
+            }
+
+            int[] tab2 = listaTab2.ToArray();
+
+            Console.WriteLine("Tablica druga (tab2 - podzielne przez 3):");
+            if (tab2.Length > 0)
+            {
+                foreach (int x in tab2)
+                {
+                    Console.Write(x + " ");
+                }
+                Console.WriteLine();
+            }
+            else
+            {
+                Console.WriteLine("Brak elementów podzielnych przez 3 w tab1.");
+            }
+        }
+    }
+}
+
+
+Zadanie 10_6_6
+
+using System;
+
+namespace Zadanie_6_6
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            int[] liczby = new int[20];
+            Random r = new Random();
+
+            for (int i = 0; i < liczby.Length; i++)
+            {
+                liczby[i] = r.Next(1, 101);
+            }
+
+            Console.WriteLine("Wylosowane liczby:");
+            WyswietlTablice(liczby);
+
+            int[] parzyste = PobierzParzyste(liczby);
+            Console.WriteLine("\nLiczby parzyste:");
+            WyswietlTablice(parzyste);
+
+            int[] nieparzyste = PobierzNieparzyste(liczby);
+            Console.WriteLine("\nLiczby nieparzyste:");
+            WyswietlTablice(nieparzyste);
+        }
+
+        static int[] PobierzParzyste(int[] tablica)
+        {
+            int licznik = 0;
+            for (int i = 0; i < tablica.Length; i++)
+            {
+                if (tablica[i] % 2 == 0)
+                {
+                    licznik++;
+                }
+            }
+
+            int[] wynik = new int[licznik];
+            int index = 0;
+
+            for (int i = 0; i < tablica.Length; i++)
+            {
+                if (tablica[i] % 2 == 0)
+                {
+                    wynik[index] = tablica[i];
+                    index++;
+                }
+            }
+            return wynik;
+        }
+
+        static int[] PobierzNieparzyste(int[] tablica)
+        {
+            int licznik = 0;
+            for (int i = 0; i < tablica.Length; i++)
+            {
+                if (tablica[i] % 2 != 0)
+                {
+                    licznik++;
+                }
+            }
+
+            int[] wynik = new int[licznik];
+            int index = 0;
+
+            for (int i = 0; i < tablica.Length; i++)
+            {
+                if (tablica[i] % 2 != 0)
+                {
+                    wynik[index] = tablica[i];
+                    index++;
+                }
+            }
+            return wynik;
+        }
+
+        static void WyswietlTablice(int[] tablica)
+        {
+            if (tablica.Length == 0)
+            {
+                Console.WriteLine("Brak elementów.");
+                return;
+            }
+
+            for (int i = 0; i < tablica.Length; i++)
+            {
+                Console.Write(tablica[i] + " ");
+            }
+            Console.WriteLine();
+        }
+    }
+}

@@ -1,0 +1,30 @@
+// JAN PAWLIK
+using System;
+
+namespace _1
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            // ZADANIE 3.3.1
+            // Napisz program, który pobiera z klawiatury tekst i zlicza ile razy wystąpiła w nim litera 'a'
+
+            string tekst;
+            int ilosc = 0;
+
+            Console.WriteLine("Wpisz tekst, w którym chcesz policzyć literę 'a':");
+            tekst = (Console.ReadLine() ?? "").ToLower();
+
+            for (int i = 0; i < tekst.Length; i++)
+            {
+                if (tekst[i] == 'a')
+                {
+                    ilosc++;
+                }
+            }
+
+            Console.WriteLine("Liczba wystąpień litery 'a' (i 'A'): " + ilosc);
+        }
+    }
+}

@@ -1,0 +1,30 @@
+// JAN PAWLIK
+using System;
+
+namespace _1
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            // ZADANIE 2.6
+            int liczba;
+
+            Console.WriteLine("Podaj liczbę 1 lub 2:");
+            liczba = Convert.ToInt32(Console.ReadLine());
+
+            if (liczba == 1)
+            {
+                Console.WriteLine("Wybrałeś liczbę 1");
+            }
+            else if (liczba == 2)
+            {
+                Console.WriteLine("Wybrałeś liczbę 2");
+            }
+            else
+            {
+                Console.WriteLine("Błąd! Podano liczbę inną niż 1 lub 2.");
+            }
+        }
+    }
+}
