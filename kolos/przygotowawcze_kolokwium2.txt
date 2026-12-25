@@ -1,0 +1,609 @@
+// JAN PAWLIK
+using System;
+
+namespace _1
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            Random r = new Random();
+
+            // ZADANIE 1
+            Console.WriteLine("____________________________");
+            Console.WriteLine("ZADANIE 1.");
+
+            int[] tablica_wylosowane = new int[6];
+            for (int i = 0; i < 6; i++)
+            {
+                int wylosowana;
+                bool powtorzenie;
+                do
+                {
+                    wylosowana = r.Next(1, 50);
+                    powtorzenie = false;
+                    for (int j = 0; j < i; j++)
+                    {
+                        if (tablica_wylosowane[j] == wylosowana)
+                        {
+                            powtorzenie = true;
+                            break;
+                        }
+                    }
+                } while (powtorzenie);
+
+                tablica_wylosowane[i] = wylosowana;
+            }
+
+            int[] tablica_uzytkownika = new int[6];
+            for (int i = 0; i < 6; i++)
+            {
+                Console.WriteLine("Podaj " + (i + 1) + ". liczbe (1-49):");
+                int podana = Convert.ToInt32(Console.ReadLine());
+                while (podana < 1 || podana > 49 || CzyZawiera(tablica_uzytkownika, i, podana))
+                {
+                    Console.WriteLine("Podaj inna liczbe z przedzialu 1-49 (bez powtorzen):");
+                    podana = Convert.ToInt32(Console.ReadLine());
+                }
+                tablica_uzytkownika[i] = podana;
+            }
+
+            Console.WriteLine("Wylosowane liczby: ");
+            WyswietlTablice(tablica_wylosowane);
+
+            Console.WriteLine("Twoje liczby: ");
+            WyswietlTablice(tablica_uzytkownika);
+
+            int trafione = 0;
+            int[] trafione_liczby = new int[6];
+            for (int i = 0; i < tablica_uzytkownika.Length; i++)
+            {
+                if (CzyZawiera(tablica_wylosowane, tablica_wylosowane.Length, tablica_uzytkownika[i]))
+                {
+                    trafione_liczby[trafione] = tablica_uzytkownika[i];
+                    trafione++;
+                }
+            }
+
+            Console.WriteLine("Ilosc trafionych liczb: " + trafione);
+            if (trafione > 0)
+            {
+                Console.Write("Trafione liczby: ");
+                for (int i = 0; i < trafione; i++)
+                {
+                    Console.Write(trafione_liczby[i] + " ");
+                }
+                Console.WriteLine();
+            }
+            else
+            {
+                Console.WriteLine("Niestety nic nie trafiles.");
+            }
+
+
+            // ZADANIE 2
+            Console.WriteLine("____________________________");
+            Console.WriteLine("ZADANIE 2.");
+
+            int[] tablica2 = new int[20];
+            for (int i = 0; i < tablica2.Length; i++)
+            {
+                tablica2[i] = r.Next(1, 101);
+            }
+
+            Console.WriteLine("Wylosowane liczby: ");
+            WyswietlTablice(tablica2);
+
+            int ile_pierwszych = 0;
+            Console.Write("Liczby pierwsze: ");
+            for (int i = 0; i < tablica2.Length; i++)
+            {
+                if (Pierwsza(tablica2[i]))
+                {
+                    Console.Write(tablica2[i] + " ");
+                    ile_pierwszych++;
+                }
+            }
+            Console.WriteLine();
+            Console.WriteLine("Ilosc liczb pierwszych: " + ile_pierwszych);
+
+
+            // ZADANIE 3
+            Console.WriteLine("____________________________");
+            Console.WriteLine("ZADANIE 3.");
+
+            int[] tablica3 = new int[20];
+            for (int i = 0; i < tablica3.Length; i++)
+            {
+                tablica3[i] = r.Next(1, 11);
+            }
+
+            Console.WriteLine("Wylosowana tablica: ");
+            WyswietlTablice(tablica3);
+
+            UsunPowtorzenia(tablica3);
+
+
+            // ZADANIE 4
+            Console.WriteLine("____________________________");
+            Console.WriteLine("ZADANIE 4.");
+
+            int[] tablica4_a = new int[15];
+            int[] tablica4_b = new int[15];
+
+            for (int i = 0; i < 15; i++)
+            {
+                tablica4_a[i] = r.Next(1, 51);
+                tablica4_b[i] = r.Next(1, 51);
+            }
+
+            Console.WriteLine("Tablica 1: ");
+            WyswietlTablice(tablica4_a);
+            Console.WriteLine("Tablica 2: ");
+            WyswietlTablice(tablica4_b);
+
+            int[] wspolne = ElementyWObu(tablica4_a, tablica4_b);
+            Console.WriteLine("Elementy w obu tablicach: ");
+            WyswietlTablice(wspolne);
+
+            int[] tylko_pierwsza = ElementyTylkoWPierwszej(tablica4_a, tablica4_b);
+            Console.WriteLine("Elementy tylko w pierwszej tablicy: ");
+            WyswietlTablice(tylko_pierwsza);
+
+            int[] tylko_druga = ElementyTylkoWDrugiej(tablica4_a, tablica4_b);
+            Console.WriteLine("Elementy tylko w drugiej tablicy: ");
+            WyswietlTablice(tylko_druga);
+
+
+            // ZADANIE 5
+            Console.WriteLine("____________________________");
+            Console.WriteLine("ZADANIE 5.");
+
+            int[] oceny = GenerujOceny(30);
+            Console.WriteLine("Wylosowane oceny: ");
+            WyswietlTablice(oceny);
+
+            double srednia = ObliczSrednia(oceny);
+            Console.WriteLine("Srednia ocen: " + srednia.ToString("F2"));
+
+            int[] wystapienia_ocen = PoliczWystapieniaOcen(oceny);
+            WyswietlWystapieniaOcen(wystapienia_ocen);
+
+            int najczestsza_ocena = ZnajdzNajczestszaOcene(wystapienia_ocen);
+            Console.WriteLine("Najczesciej wystepujaca ocena: " + najczestsza_ocena + " (" + wystapienia_ocen[najczestsza_ocena - 1] + " razy)");
+
+
+            // ZADANIE 6
+            Console.WriteLine("____________________________");
+            Console.WriteLine("ZADANIE 6.");
+
+            Console.WriteLine("Podaj dowolny tekst:");
+            string tekst6 = Console.ReadLine() ?? "";
+
+            Console.WriteLine("Liczba znakow: " + PoliczZnaki(tekst6));
+            Console.WriteLine("Liczba samoglosek: " + PoliczSamogloski(tekst6));
+            Console.WriteLine("Liczba spolglosek: " + PoliczSpolgloski(tekst6));
+            Console.WriteLine("Liczba spacji: " + PoliczSpacje(tekst6));
+
+            char najczestsza_litera = ZnajdzNajczestszaLitere(tekst6);
+            if (najczestsza_litera != '\0')
+            {
+                Console.WriteLine("Najczesciej wystepujaca litera: " + najczestsza_litera);
+            }
+            else
+            {
+                Console.WriteLine("Brak liter w tekscie.");
+            }
+
+            Console.Write("Tekst od tylu: ");
+            WyswietlOdTylu(tekst6);
+
+
+            // ZADANIE 7
+            Console.WriteLine("____________________________");
+            Console.WriteLine("ZADANIE 7.");
+
+            Console.WriteLine("Podaj tekst skladajacy sie z kilku zdan:");
+            string tekst7 = Console.ReadLine() ?? "";
+
+            char[] separatory_slow = { ' ', ',', '.', '!', '?', ';', ':', '-', '(', ')', '"', '\t' };
+            string[] slowa = tekst7.Split(separatory_slow, StringSplitOptions.RemoveEmptyEntries);
+
+            string[] slowa_male = new string[slowa.Length];
+            for (int i = 0; i < slowa.Length; i++)
+            {
+                slowa_male[i] = slowa[i].ToLower();
+            }
+
+            Console.WriteLine("Liczba wszystkich slow: " + slowa_male.Length);
+
+            if (slowa_male.Length > 0)
+            {
+                string najczestsze_slowo = slowa_male[0];
+                int max_ile = 0;
+
+                for (int i = 0; i < slowa_male.Length; i++)
+                {
+                    int ile = 0;
+                    for (int j = 0; j < slowa_male.Length; j++)
+                    {
+                        if (slowa_male[i] == slowa_male[j])
+                        {
+                            ile++;
+                        }
+                    }
+
+                    if (ile > max_ile)
+                    {
+                        max_ile = ile;
+                        najczestsze_slowo = slowa_male[i];
+                    }
+                }
+
+                Console.WriteLine("Najczesciej wystepujace slowo: " + najczestsze_slowo + " (" + max_ile + " razy)");
+
+                Console.Write("Slowa wystepujace dokladnie raz: ");
+                bool znaleziono_raz = false;
+                for (int i = 0; i < slowa_male.Length; i++)
+                {
+                    int ile = 0;
+                    for (int j = 0; j < slowa_male.Length; j++)
+                    {
+                        if (slowa_male[i] == slowa_male[j])
+                        {
+                            ile++;
+                        }
+                    }
+
+                    if (ile == 1)
+                    {
+                        Console.Write(slowa_male[i] + " ");
+                        znaleziono_raz = true;
+                    }
+                }
+                if (!znaleziono_raz)
+                {
+                    Console.Write("brak");
+                }
+                Console.WriteLine();
+            }
+            else
+            {
+                Console.WriteLine("Brak slow w podanym tekscie.");
+            }
+
+            char[] separatory_zdan = { '.', '!', '?' };
+            string[] zdania = tekst7.Split(separatory_zdan, StringSplitOptions.RemoveEmptyEntries);
+            int liczba_zdan = 0;
+            for (int i = 0; i < zdania.Length; i++)
+            {
+                if (zdania[i].Trim().Length > 0)
+                {
+                    liczba_zdan++;
+                }
+            }
+            Console.WriteLine("Liczba zdan: " + liczba_zdan);
+
+            string[] posortowane = new string[slowa_male.Length];
+            for (int i = 0; i < slowa_male.Length; i++)
+            {
+                posortowane[i] = slowa_male[i];
+            }
+
+            for (int i = 0; i < posortowane.Length - 1; i++)
+            {
+                for (int j = 0; j < posortowane.Length - 1 - i; j++)
+                {
+                    if (string.Compare(posortowane[j], posortowane[j + 1], StringComparison.CurrentCultureIgnoreCase) > 0)
+                    {
+                        string temp = posortowane[j];
+                        posortowane[j] = posortowane[j + 1];
+                        posortowane[j + 1] = temp;
+                    }
+                }
+            }
+
+            Console.Write("Slowa alfabetycznie: ");
+            for (int i = 0; i < posortowane.Length; i++)
+            {
+                Console.Write(posortowane[i] + " ");
+            }
+            Console.WriteLine();
+        }
+
+        static bool CzyZawiera(int[] tablica, int dlugosc, int szukana)
+        {
+            for (int i = 0; i < dlugosc; i++)
+            {
+                if (tablica[i] == szukana)
+                {
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        static void WyswietlTablice(int[] tablica)
+        {
+            if (tablica.Length == 0)
+            {
+                Console.WriteLine("Brak elementow.");
+                return;
+            }
+
+            foreach (int liczba in tablica)
+            {
+                Console.Write(liczba + " ");
+            }
+            Console.WriteLine();
+        }
+
+        static bool Pierwsza(int n)
+        {
+            if (n <= 1)
+            {
+                return false;
+            }
+
+            for (int i = 2; i * i <= n; i++)
+            {
+                if (n % i == 0)
+                {
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        static int[] UsunPowtorzenia(int[] tablica)
+        {
+            int[] tymczasowa = new int[tablica.Length];
+            int licznik = 0;
+
+            for (int i = 0; i < tablica.Length; i++)
+            {
+                if (!CzyZawiera(tymczasowa, licznik, tablica[i]))
+                {
+                    tymczasowa[licznik] = tablica[i];
+                    licznik++;
+                }
+            }
+
+            int[] nowa_tablica = new int[licznik];
+            for (int i = 0; i < licznik; i++)
+            {
+                nowa_tablica[i] = tymczasowa[i];
+            }
+
+            Console.WriteLine("Nowa tablica bez powtorzen: ");
+            WyswietlTablice(nowa_tablica);
+
+            int usuniete = tablica.Length - nowa_tablica.Length;
+            Console.WriteLine("Liczba usunietych elementow: " + usuniete);
+
+            return nowa_tablica;
+        }
+
+        static int[] ElementyWObu(int[] tab1, int[] tab2)
+        {
+            int[] tymczasowa = new int[tab1.Length];
+            int licznik = 0;
+
+            for (int i = 0; i < tab1.Length; i++)
+            {
+                if (CzyZawiera(tab2, tab2.Length, tab1[i]) && !CzyZawiera(tymczasowa, licznik, tab1[i]))
+                {
+                    tymczasowa[licznik] = tab1[i];
+                    licznik++;
+                }
+            }
+
+            int[] wynik = new int[licznik];
+            for (int i = 0; i < licznik; i++)
+            {
+                wynik[i] = tymczasowa[i];
+            }
+            return wynik;
+        }
+
+        static int[] ElementyTylkoWPierwszej(int[] tab1, int[] tab2)
+        {
+            int[] tymczasowa = new int[tab1.Length];
+            int licznik = 0;
+
+            for (int i = 0; i < tab1.Length; i++)
+            {
+                if (!CzyZawiera(tab2, tab2.Length, tab1[i]) && !CzyZawiera(tymczasowa, licznik, tab1[i]))
+                {
+                    tymczasowa[licznik] = tab1[i];
+                    licznik++;
+                }
+            }
+
+            int[] wynik = new int[licznik];
+            for (int i = 0; i < licznik; i++)
+            {
+                wynik[i] = tymczasowa[i];
+            }
+            return wynik;
+        }
+
+        static int[] ElementyTylkoWDrugiej(int[] tab1, int[] tab2)
+        {
+            int[] tymczasowa = new int[tab2.Length];
+            int licznik = 0;
+
+            for (int i = 0; i < tab2.Length; i++)
+            {
+                if (!CzyZawiera(tab1, tab1.Length, tab2[i]) && !CzyZawiera(tymczasowa, licznik, tab2[i]))
+                {
+                    tymczasowa[licznik] = tab2[i];
+                    licznik++;
+                }
+            }
+
+            int[] wynik = new int[licznik];
+            for (int i = 0; i < licznik; i++)
+            {
+                wynik[i] = tymczasowa[i];
+            }
+            return wynik;
+        }
+
+        static int[] GenerujOceny(int ilosc)
+        {
+            Random r = new Random();
+            int[] oceny = new int[ilosc];
+            for (int i = 0; i < oceny.Length; i++)
+            {
+                oceny[i] = r.Next(1, 7);
+            }
+            return oceny;
+        }
+
+        static double ObliczSrednia(int[] oceny)
+        {
+            int suma = 0;
+            for (int i = 0; i < oceny.Length; i++)
+            {
+                suma += oceny[i];
+            }
+            return (double)suma / oceny.Length;
+        }
+
+        static int[] PoliczWystapieniaOcen(int[] oceny)
+        {
+            int[] wystapienia = new int[6];
+            for (int i = 0; i < oceny.Length; i++)
+            {
+                wystapienia[oceny[i] - 1]++;
+            }
+            return wystapienia;
+        }
+
+        static void WyswietlWystapieniaOcen(int[] wystapienia)
+        {
+            Console.WriteLine("Wystapienia poszczegolnych ocen:");
+            for (int i = 0; i < wystapienia.Length; i++)
+            {
+                Console.WriteLine("Ocena " + (i + 1) + ": " + wystapienia[i] + " razy");
+            }
+        }
+
+        static int ZnajdzNajczestszaOcene(int[] wystapienia)
+        {
+            int najczestsza = 1;
+            int max_wystapien = wystapienia[0];
+
+            for (int i = 1; i < wystapienia.Length; i++)
+            {
+                if (wystapienia[i] > max_wystapien)
+                {
+                    max_wystapien = wystapienia[i];
+                    najczestsza = i + 1;
+                }
+            }
+            return najczestsza;
+        }
+
+        static int PoliczZnaki(string tekst)
+        {
+            return tekst.Length;
+        }
+
+        static bool CzySamogloska(char znak)
+        {
+            string samogloski = "aąeęioóuy";
+            for (int i = 0; i < samogloski.Length; i++)
+            {
+                if (samogloski[i] == znak)
+                {
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        static int PoliczSamogloski(string tekst)
+        {
+            string tekst_male = tekst.ToLower();
+            int ilosc = 0;
+            for (int i = 0; i < tekst_male.Length; i++)
+            {
+                if (CzySamogloska(tekst_male[i]))
+                {
+                    ilosc++;
+                }
+            }
+            return ilosc;
+        }
+
+        static int PoliczSpolgloski(string tekst)
+        {
+            string tekst_male = tekst.ToLower();
+            int ilosc = 0;
+            for (int i = 0; i < tekst_male.Length; i++)
+            {
+                if (char.IsLetter(tekst_male[i]) && !CzySamogloska(tekst_male[i]))
+                {
+                    ilosc++;
+                }
+            }
+            return ilosc;
+        }
+
+        static int PoliczSpacje(string tekst)
+        {
+            int ilosc = 0;
+            for (int i = 0; i < tekst.Length; i++)
+            {
+                if (tekst[i] == ' ')
+                {
+                    ilosc++;
+                }
+            }
+            return ilosc;
+        }
+
+        static char ZnajdzNajczestszaLitere(string tekst)
+        {
+            string tekst_male = tekst.ToLower();
+            char najczestsza = '\0';
+            int max_ile = 0;
+
+            for (int i = 0; i < tekst_male.Length; i++)
+            {
+                if (!char.IsLetter(tekst_male[i]))
+                {
+                    continue;
+                }
+
+                int ile = 0;
+                for (int j = 0; j < tekst_male.Length; j++)
+                {
+                    if (tekst_male[i] == tekst_male[j])
+                    {
+                        ile++;
+                    }
+                }
+
+                if (ile > max_ile)
+                {
+                    max_ile = ile;
+                    najczestsza = tekst_male[i];
+                }
+            }
+
+            return najczestsza;
+        }
+
+        static void WyswietlOdTylu(string tekst)
+        {
+            for (int i = tekst.Length - 1; i >= 0; i--)
+            {
+                Console.Write(tekst[i]);
+            }
+            Console.WriteLine();
+        }
+    }
+}
